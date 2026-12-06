@@ -17,6 +17,18 @@ from pathlib import Path
 NS = {"k": "http://www.opengis.net/kml/2.2"}
 
 
+LABELS = {
+    "tufte": {"part": "Deel", "heading": "{part} {n}: {title}", "start": "Start navigatie →",
+              "mark": "Markeer als gereden", "marked": "Gereden ✓ (tik om te wissen)",
+              "next": "Ga verder bij deel {n}", "goto": "Ga naar dit deel →",
+              "hint": "Tik op een deel voor details. Grijs is al gereden.", "banner": ""},
+    "gta":   {"part": "Missie", "heading": "{part} {n}/{total}: {title}", "start": "Start missie →",
+              "mark": "Missie geslaagd?", "marked": "Geslaagd ✓ (tik om te wissen)",
+              "next": "Volgende missie: {n}", "goto": "Naar deze missie →",
+              "hint": "Tik op een missie voor details. Grijs = voltooid.", "banner": "Missie geslaagd"},
+}
+
+
 def hav(a, b):
     """Great-circle distance in km between two (lon, lat) points."""
     p1, p2 = math.radians(a[1]), math.radians(b[1])
@@ -279,40 +291,45 @@ def path_d(P):
 
 
 MAP_JS = """(function(){
-var KEY='tour-klaar',parts=__PARTS__;
+var KEY='tour-klaar',parts=__PARTS__,L=__LABELS__;
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
 function each(sel,f){Array.prototype.forEach.call(document.querySelectorAll(sel),f)}
+function toast(msg){
+var t=document.getElementById('toast');
+if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}
+t.textContent=msg;t.classList.remove('show');void t.offsetWidth;t.classList.add('show');
+clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2200)}
 function render(){
 var done=load(),next=null;
 parts.forEach(function(p){
 var d=done.indexOf(p.id)>=0;
 if(!d&&!next)next=p;
 each('[data-seg="'+p.id+'"]',function(e){e.classList.toggle('done',d);e.classList.toggle('next',next===p)});
-each('button[data-done="'+p.id+'"]',function(b){b.textContent=d?'Gereden \u2713 (tik om te wissen)':'Markeer als gereden';b.classList.toggle('on',d)});
+each('button[data-done="'+p.id+'"]',function(b){b.textContent=d?L.marked:L.mark;b.classList.toggle('on',d)});
 });
 var v=document.getElementById('verder');
-if(v){if(next){v.hidden=false;v.firstChild.href='#deel-'+next.id;v.firstChild.firstChild.nodeValue='Ga verder bij deel '+next.n}else{v.hidden=true}}
+if(v){if(next){v.hidden=false;v.firstChild.href='#deel-'+next.id;v.firstChild.firstChild.nodeValue=L.next.replace('{n}',next.n)}else{v.hidden=true}}
 }
 function select(id){
 var info=document.getElementById('kaartinfo');
 each('.seg',function(e){e.classList.toggle('sel',e.getAttribute('data-seg')===id)});
 parts.forEach(function(p){if(p.id===id&&info){info.innerHTML='';
-var t=document.createElement('span');t.textContent='Deel '+p.n+': '+p.title+' \u00b7 '+p.km+' km ';
-var a=document.createElement('a');a.href='#deel-'+p.id;a.textContent='Ga naar dit deel \u2192';
+var t=document.createElement('span');t.textContent=L.part+' '+p.n+': '+p.title+' \\u00b7 '+p.km+' km ';
+var a=document.createElement('a');a.href='#deel-'+p.id;a.textContent=L.goto;
 info.appendChild(t);info.appendChild(a)}});
 }
 document.addEventListener('DOMContentLoaded',function(){
 each('.seg',function(e){e.addEventListener('click',function(ev){ev.preventDefault();select(e.getAttribute('data-seg'))})});
 each('button[data-done]',function(b){b.addEventListener('click',function(){
 var id=b.getAttribute('data-done'),d=load(),i=d.indexOf(id);
-if(i>=0)d.splice(i,1);else d.push(id);save(d);render()})});
+if(i>=0)d.splice(i,1);else{d.push(id);if(L.banner)toast(L.banner)}save(d);render()})});
 render();
 });
 })();"""
 
 
-def render_map(parts, stops, pts, bg_path):
+def render_map(parts, stops, pts, bg_path, labels_txt):
     """Inline SVG overview: the route in numbered segments (tap = select), optionally on a light
     background of rivers, roads, border and towns taken from background.json (OpenStreetMap)."""
     width, ox, oy = 380, 27, 44
@@ -358,7 +375,7 @@ def render_map(parts, stops, pts, bg_path):
         labels.append((best[1], best[2]))
         segs.append(
             f'<a class="seg seg-{"a" if k % 2 == 0 else "b"}" data-seg="{pid}" href="#deel-{pid}">'
-            f'<title>Deel {p["n"]}: {html.escape(p["title"])}</title>'
+            f'<title>{labels_txt["part"]} {p["n"]}: {html.escape(p["title"])}</title>'
             f'<path class="line" d="{d}"/><path class="hit" d="{d}"/>'
             f'<g class="num"><circle cx="{best[1]:.1f}" cy="{best[2]:.1f}" r="13"/>'
             f'<text x="{best[1]:.1f}" y="{best[2]:.1f}">{p["n"]}</text></g></a>')
@@ -410,13 +427,15 @@ def render_map(parts, stops, pts, bg_path):
     first = next(iter(parts))
     osm = '<p class="osm">Achtergrond: © OpenStreetMap-bijdragers</p>\n\n' if bg else ""
     return (svg + "\n\n"
-            '<p class="kaartinfo" id="kaartinfo">Tik op een deel voor details. Grijs is al gereden.</p>\n\n'
+            f'<p class="kaartinfo" id="kaartinfo">{html.escape(labels_txt["hint"])}</p>\n\n'
             + osm
-            + f'<p class="nav" id="verder" hidden><a href="#deel-{first}">Ga verder bij deel 1<span>↓</span></a></p>\n\n'
-            + "<script>" + MAP_JS.replace("__PARTS__", meta.replace("</", "<\\/")) + "</script>\n")
+            + f'<p class="nav" id="verder" hidden><a href="#deel-{first}">{html.escape(labels_txt["next"].replace("{n}", "1"))}<span>↓</span></a></p>\n\n'
+            + "<script>" + MAP_JS.replace("__PARTS__", meta.replace("</", "<\\/"))
+            .replace("__LABELS__", json.dumps(labels_txt, ensure_ascii=False).replace("</", "<\\/")) + "</script>\n")
 
 
-def expand(md, parts, cfg, map_html=""):
+def expand(md, parts, cfg, map_html="", L=None):
+    L = L or LABELS["tufte"]
     used = set()
 
     def part(m):
@@ -425,12 +444,13 @@ def expand(md, parts, cfg, map_html=""):
             sys.exit(f"tour.md: onbekend deel {pid!r}. Beschikbaar: {', '.join(parts)}")
         used.add(pid)
         p = parts[pid]
-        return (f"## Deel {p['n']}: {p['title']} {{#deel-{pid}}}\n\n"
-                + button(p["url"], "Start navigatie →", f"{nl(p['km'])} km") + "\n\n"
-                + f'<p class="klaar"><button type="button" data-done="{pid}">Markeer als gereden</button></p>\n')
+        head = L["heading"].format(part=L["part"], n=p["n"], total=len(parts), title=p["title"])
+        return (f"## {head} {{#deel-{pid}}}\n\n"
+                + button(p["url"], L["start"], f"{nl(p['km'])} km") + "\n\n"
+                + f'<p class="klaar"><button type="button" data-done="{pid}">{html.escape(L["mark"])}</button></p>\n')
 
     def overview(_):
-        return "\n".join(f"- [Deel {p['n']}: {p['title']}](#deel-{pid}) · {nl(p['km'])} km"
+        return "\n".join(f"- [{L['part']} {p['n']}: {p['title']}](#deel-{pid}) · {nl(p['km'])} km"
                          for pid, p in parts.items()) + "\n"
 
     def mymaps(_):
@@ -454,6 +474,7 @@ def main():
     ap.add_argument("--config", default="tour.json")
     ap.add_argument("--text", default="tour.md")
     ap.add_argument("--out", default="docs")      # GitHub Pages can serve the /docs folder
+    ap.add_argument("--theme", help="tufte (standaard) of gta; overschrijft 'theme' in tour.json")
     ap.add_argument("--draft", action="store_true", help="schrijf tour-draft.md uit de pinbeschrijvingen")
     a = ap.parse_args()
 
@@ -478,15 +499,22 @@ def main():
     bg = base / cfg["background"] if cfg.get("background") else None
     if bg and not bg.exists():
         print(f"   ! {bg.name} bestaat nog niet: de kaart wordt zonder achtergrond getekend (zie fetch_background.py)")
-    text = expand(Path(a.text).read_text(encoding="utf-8"), parts, cfg, render_map(parts, stops, pts, bg))
+    theme = a.theme or cfg.get("theme", "tufte")
+    if theme not in LABELS:
+        sys.exit(f"Onbekend thema {theme!r}. Kies uit: {', '.join(LABELS)}")
+    L = {**LABELS[theme], **cfg.get("labels", {})}
+    text = expand(Path(a.text).read_text(encoding="utf-8"), parts, cfg, render_map(parts, stops, pts, bg, L), L)
+    css_files = ["site.css"] + ([] if theme == "tufte" else [f"{theme}.css"])
     out = Path(a.out)
     out.mkdir(exist_ok=True)
-    subprocess.run(["pandoc", "-f", "markdown-implicit_figures", "-t", "html5", "-s",
-                    "--css", "site.css", "-M", "document-css=false", "-o", str(out / "index.html")],
+    subprocess.run(["pandoc", "-f", "markdown-implicit_figures", "-t", "html5", "-s"]
+                   + [x for c in css_files for x in ("--css", c)]
+                   + ["-M", "document-css=false", "-o", str(out / "index.html")],
                    input=text, text=True, encoding="utf-8", check=True)
-    shutil.copy(base / "site.css", out / "site.css")
+    for c in css_files:
+        shutil.copy(base / c, out / c)
     (out / ".nojekyll").write_text("", encoding="utf-8")        # no Jekyll build on GitHub Pages
-    for extra in ("images", "et-book"):                          # optional folders next to this script
+    for extra in ("images", "et-book", "fonts"):                          # optional folders next to this script
         if (base / extra).is_dir():
             shutil.copytree(base / extra, out / extra, dirs_exist_ok=True)
     print(f"Klaar: {out / 'index.html'}")

@@ -11,11 +11,12 @@ Turns your My Maps route into one mobile web page: for every part of the route a
 | `tour.md` | The page itself: your text plus `{{deel ...}}` markers | Yes |
 | `tour-draft.md` | Written by `--draft` from your pin descriptions. Never overwrites `tour.md` | Copy from it |
 | `site.css` | Fonts and colours (Tufte-ish), map and button styles | To taste |
+| `gta.css` | Optional second theme: neon dusk, "Missie" wording (see Themes) | To taste |
 | `fetch_background.py` | Downloads rivers, main roads, border and towns from OpenStreetMap | Run once |
 | `background.json` | Its result (not included until you run it) | No |
 | `build_site.py` | The generator (standard library only) | No |
 | `docs/` | The generated site. Safe to delete and rebuild | No |
-| `images/`, `et-book/` | Optional. Copied into `docs/` if present | |
+| `images/`, `et-book/`, `fonts/` | Optional. Copied into `docs/` if present | |
 
 ## Build
 
@@ -67,6 +68,20 @@ python3 build_site.py
 Run it once. Without `background.json` the map is drawn on a blank background. The page then shows "© OpenStreetMap-bijdragers", which the licence requires. If the download fails, the script prints the query to paste into overpass-turbo.eu instead. Roads and rivers can be changed in the query inside `fetch_background.py`.
 
 Google Maps data cannot be used for this: its terms do not allow extracting map data for your own drawings.
+
+## Themes
+
+The page has two looks. `tufte` is the default. For the neon-dusk look, set `"theme": "gta"` in `tour.json` or run:
+
+```
+python3 build_site.py --theme gta
+```
+
+`gta.css` is loaded on top of `site.css`. The wording changes with the theme: "Deel 3" becomes "Missie 3/16", the buttons become "Start missie" and "Missie geslaagd?", and marking a part shows a "Missie geslaagd" banner. Override any word with `"labels"` in `tour.json`, for example `"labels": {"part": "Etappe", "banner": ""}` (an empty banner switches it off). Keys: `part`, `heading`, `start`, `mark`, `marked`, `next`, `goto`, `hint`, `banner`.
+
+In the gta theme, `::: opdracht` blocks show as "Zijmissie" and `::: weetje` blocks as "Loading tip". The label words come from `gta.css`, so edit them there. Your intro text in `tour.md` is not changed by the theme, so write "missie" there yourself.
+
+For the condensed headline font, download Anton (free, OFL licence) and save it as `fonts/Anton-Regular.woff2`. Without it the page falls back to Impact or a system condensed font. Do not use any game's logo or its logo font.
 
 ## Forcing the route through a place
 
