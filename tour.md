@@ -6,8 +6,6 @@ lang: nl
 
 Welkom! Bij elk deel tik je op de knop om de navigatie te starten. Onder elk deel staat wat je doet bij aankomst. *Verdwaald? Rijd terug naar het laatste punt en tik opnieuw op de knop.*
 
-{{overzicht}}
-
 {{kaart}}
 
 {{deel start-herkenrode}}
