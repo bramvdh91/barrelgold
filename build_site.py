@@ -10,7 +10,7 @@ explicit "stops" list. Parts are the stretches between consecutive stops. Each p
 with at most `via_per_part` waypoints. In tour.md, {{deel <id>}} inserts a part's heading and
 button, {{overzicht}} a list of all parts, {{kaart}} the overview map, and {{mymaps}} a button to your My Maps overview.
 """
-import argparse, html, json, math, re, shutil, subprocess, sys, unicodedata, urllib.parse
+import argparse, html, json, math, re, shutil, subprocess, sys, tempfile, unicodedata, urllib.parse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -26,7 +26,14 @@ LABELS = {
               "mark": "Missie geslaagd?", "marked": "Geslaagd ✓ (tik om te wissen)",
               "next": "Volgende missie: {n}", "goto": "Naar deze missie →",
               "hint": "Tik op een missie voor details. Grijs = voltooid.", "banner": "Missie geslaagd"},
+    "barrel": {"part": "Etappe", "heading": "{part} {n}/{total}: {title}", "start": "Start etappe →",
+               "mark": "Etappe gereden", "marked": "Gereden ✓ (tik om te wissen)",
+               "next": "Volgende etappe: {n}", "goto": "Naar deze etappe →",
+               "hint": "Tik op een etappe voor details. Grijs is gereden.", "banner": "Proost!"},
 }
+
+# Per theme: show the logo (tour.json "logo") above the page, and the browser-bar colour on phones.
+THEMES = {"tufte": {}, "gta": {}, "barrel": {"logo": True, "theme_color": "#f5c443"}}
 
 
 def hav(a, b):
@@ -259,7 +266,7 @@ def write_draft(path, stops, parts):
 
 
 def button(url, label, km_text):
-    return f'<p class="nav"><a href="{html.escape(url)}">{label}<span>{km_text}</span></a></p>'
+    return f'<p class="nav"><a href="{html.escape(url)}" target="_blank" rel="noopener">{label}<span>{km_text}</span></a></p>'
 
 
 def rdp_xy(P, tol):
@@ -309,7 +316,8 @@ each('[data-seg="'+p.id+'"]',function(e){e.classList.toggle('done',d);e.classLis
 each('button[data-done="'+p.id+'"]',function(b){b.textContent=d?L.marked:L.mark;b.classList.toggle('on',d)});
 });
 var v=document.getElementById('verder');
-if(v){if(next){v.hidden=false;v.firstChild.href='#deel-'+next.id;v.firstChild.firstChild.nodeValue=L.next.replace('{n}',next.n)}else{v.hidden=true}}
+if(v){var va=v.querySelector('a');if(next&&va){v.hidden=false;va.href='#deel-'+next.id;
+var tn=va.firstChild;while(tn&&tn.nodeType!==3)tn=tn.nextSibling;if(tn)tn.nodeValue=L.next.replace('{n}',next.n)}else{v.hidden=true}}
 }
 function select(id){
 var info=document.getElementById('kaartinfo');
@@ -353,9 +361,11 @@ def render_map(parts, stops, pts, bg_path, labels_txt):
     simp = [rdp_xy(px[p["i0"]:p["i1"] + 1], 0.7) for p in parts.values()]
     cloud = [dense(P) for P in simp]
     segs, labels = [], []
+    (sx, sy), (ex, ey) = px[0], px[-1]
+    endpts = [(sx + dx, sy - 10) for dx in (-20, 0, 20)] + [(ex + dx, ey + 22) for dx in (-20, 0, 20)]
     for k, (pid, p) in enumerate(parts.items()):
         P, d = simp[k], path_d(simp[k])
-        others = [q for j, c in enumerate(cloud) if j != k for q in c]
+        others = [q for j, c in enumerate(cloud) if j != k for q in c] + endpts
         best = None
         for f in (.5, .35, .65, .2, .8):                  # number next to the line, where there is most air
             i = min(len(P) - 2, int((len(P) - 1) * f))
@@ -406,7 +416,8 @@ def render_map(parts, stops, pts, bg_path, labels_txt):
             w = 3.2 * len(name) + 6                       # half the text width, roughly
             box = (x - w, y - 20, x + w, y + 2)
             on_route = any(box[0] <= qx <= box[2] and box[1] <= qy <= box[3] for qx, qy in route)
-            if not on_route and all(math.hypot(x - lx, y - ly) > 34 for lx, ly in labels) and \
+            on_number = any(x - w - 11 <= lx <= x + w + 11 and y - 28 <= ly <= y + 8 for lx, ly in labels)
+            if not on_route and not on_number and \
                all(math.hypot(x - ox2, y - oy2) > 60 for _, ox2, oy2 in shown):
                 shown.append((name, x, y))
         bg = ('<g class="bg">'
@@ -474,7 +485,7 @@ def main():
     ap.add_argument("--config", default="tour.json")
     ap.add_argument("--text", default="tour.md")
     ap.add_argument("--out", default="docs")      # GitHub Pages can serve the /docs folder
-    ap.add_argument("--theme", help="tufte (standaard) of gta; overschrijft 'theme' in tour.json")
+    ap.add_argument("--theme", help="tufte (standaard), gta of barrel; overschrijft 'theme' in tour.json")
     ap.add_argument("--draft", action="store_true", help="schrijf tour-draft.md uit de pinbeschrijvingen")
     a = ap.parse_args()
 
@@ -507,10 +518,38 @@ def main():
     css_files = ["site.css"] + ([] if theme == "tufte" else [f"{theme}.css"])
     out = Path(a.out)
     out.mkdir(exist_ok=True)
-    subprocess.run(["pandoc", "-f", "markdown-implicit_figures", "-t", "html5", "-s"]
-                   + [x for c in css_files for x in ("--css", c)]
-                   + ["-M", "document-css=false", "-o", str(out / "index.html")],
-                   input=text, text=True, encoding="utf-8", check=True)
+
+    extra_args, head, before = [], [], []
+    opts = THEMES.get(theme, {})
+    if opts.get("theme_color"):
+        head.append(f'<meta name="theme-color" content="{opts["theme_color"]}">')
+    if opts.get("logo"):                      # the brand's own headline font, if its web files were added
+        found = [(f, k) for f, k in (("MonstroSolid.woff2", "woff2"), ("MonstroSolid.woff", "woff"))
+                 if (base / "fonts" / f).exists()]
+        if found:
+            srcs = ", ".join(f'url("fonts/{f}") format("{k}")' for f, k in found)
+            head.append('<style>@font-face{font-family:"MonstroSolid";font-weight:100 900;font-display:swap;'
+                        f'src:{srcs}}}</style>')
+            print("   MonstroSolid gevonden in fonts/: wordt gebruikt voor de koppen")
+    logo = cfg.get("logo")
+    if opts.get("logo") and logo:
+        if not (base / logo).exists():
+            print(f"   ! logo {logo!r} bestaat niet naast tour.json: de pagina krijgt geen logo")
+        else:
+            alt = html.escape(cfg.get("logo_alt", "Logo"))
+            before.append(f'<div class="hero"><img class="logo" src="{html.escape(logo)}" alt="{alt}"></div>')
+            mime = "image/svg+xml" if logo.lower().endswith(".svg") else "image/png"
+            head.append(f'<link rel="icon" type="{mime}" href="{html.escape(logo)}">')
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, flag, parts_ in (("head.html", "-H", head), ("before.html", "-B", before)):
+            if parts_:
+                f = Path(tmp) / name
+                f.write_text("\n".join(parts_) + "\n", encoding="utf-8")
+                extra_args += [flag, str(f)]
+        subprocess.run(["pandoc", "-f", "markdown-implicit_figures", "-t", "html5", "-s"]
+                       + [x for c in css_files for x in ("--css", c)] + extra_args
+                       + ["-M", "document-css=false", "-o", str(out / "index.html")],
+                       input=text, text=True, encoding="utf-8", check=True)
     for c in css_files:
         shutil.copy(base / c, out / c)
     (out / ".nojekyll").write_text("", encoding="utf-8")        # no Jekyll build on GitHub Pages

@@ -1,0 +1,84 @@
+/* "Vice City dusk" theme: loaded after site.css (python3 build_site.py --theme gta).
+   Inspired by 80s Miami neon, not a copy of any game's artwork or logo.
+   Optional font: put Anton-Regular.woff2 (free, OFL) in a fonts/ folder next to this file. */
+
+@font-face {
+  font-family: "Anton";
+  src: local("Anton"), local("Anton Regular"), url("fonts/Anton-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root, :root:root {
+  color-scheme: dark;
+  --paper: #12071f;
+  --ink: #f4eefc;
+  --muted: #a99bc4;
+  --rule: #3a2a5c;
+  --accent: #ff3d9a;     /* hot pink */
+  --accent2: #1de9c6;    /* neon teal */
+  --sun: #ff8a3d;        /* sunset orange */
+  --water: #2a2a6e;
+  --road: #3a2a5c;
+  --display: "Anton", Impact, "Futura-CondensedExtraBold", "Futura Condensed ExtraBold",
+             "Arial Narrow", sans-serif-condensed, sans-serif;
+}
+
+html { background: linear-gradient(180deg, #2a0f4d 0%, #12071f 38%); background-attachment: fixed; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 1.1rem; line-height: 1.5; }
+
+/* ---- headings: condensed capitals ---- */
+h1, h2, h3 { font-family: var(--display); font-weight: 400; font-style: normal; text-transform: uppercase; letter-spacing: .03em; }
+header#title-block-header {
+  margin: 1rem 0 1.6rem; padding: 2.2rem 1.2rem 1.6rem; border-radius: .6rem; color: #fff;
+  background: linear-gradient(165deg, #ff2e88 0%, var(--sun) 52%, #6b2bd1 100%);
+  box-shadow: 0 0 28px rgba(255, 61, 154, .35);
+}
+h1.title { font-size: 2.8rem; line-height: 1; margin: 0; text-shadow: 0 2px 0 rgba(18, 7, 31, .45); }
+p.subtitle { font-style: normal; text-transform: uppercase; letter-spacing: .14em; font-size: .9rem; color: #fff; margin-top: .6rem; }
+h2 { font-size: 1.7rem; margin: 3rem 0 .8rem; padding-top: 1rem; border-top: 2px solid var(--rule); color: var(--ink); }
+
+a { text-decoration-color: var(--accent2); }
+
+/* ---- the big button: high contrast on purpose, it has to work in sunlight ---- */
+p.nav a {
+  border: 0; color: #1a0b2e; font-family: var(--display); font-size: 1.15rem; letter-spacing: .05em;
+  text-transform: uppercase; background: linear-gradient(90deg, #ff2e88, var(--sun));
+  box-shadow: 0 0 18px rgba(255, 61, 154, .45);
+}
+p.nav a span { color: #1a0b2e; opacity: .75; font-family: system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+p.nav a:active { background: var(--accent2); color: #1a0b2e; }
+p.nav a:active span { color: #1a0b2e; }
+
+/* ---- map: neon lines on dark ---- */
+.seg-a .line { stroke: var(--accent2); filter: drop-shadow(0 0 3px var(--accent2)); }
+.seg-b .line { stroke: var(--accent);  filter: drop-shadow(0 0 3px var(--accent)); }
+.seg-a .num text { fill: var(--accent2); }
+.seg-b .num text { fill: var(--accent); }
+.seg.done .line { stroke: var(--rule); filter: none; }
+.seg.done .num text { fill: var(--muted); }
+.kaartsvg .end { fill: #fff; }
+.kaartsvg .endlabel { fill: #fff; font-style: normal; }
+.kaartinfo a { color: var(--accent2); }
+
+/* ---- done buttons and the mission-complete banner ---- */
+p.klaar button { color: var(--accent2); border: 1.5px solid var(--accent2); border-radius: .3rem; font-family: var(--display); letter-spacing: .06em; text-transform: uppercase; }
+p.klaar button.on { color: #12071f; background: var(--accent2); }
+
+.toast { display: none; position: fixed; left: 50%; top: 22%; z-index: 10; transform: translateX(-50%);
+  padding: .8rem 1.5rem; font-family: var(--display); font-size: 1.7rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent2); background: rgba(18, 7, 31, .94); border: 2px solid var(--accent2);
+  box-shadow: 0 0 26px var(--accent2); white-space: nowrap; }
+.toast.show { display: block; animation: pop 2.2s ease forwards; }
+@keyframes pop { 0% { opacity: 0; transform: translateX(-50%) scale(.85); } 12% { opacity: 1; transform: translateX(-50%) scale(1.04); }
+  20% { transform: translateX(-50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .toast.show { animation: none; } }
+
+/* ---- your texts: side missions and loading-screen tips ---- */
+.opdracht, .weetje { border-left: 0; padding: .9rem 1rem; border-radius: .4rem; font-size: 1rem; }
+.opdracht { background: rgba(255, 61, 154, .12); border: 1px solid var(--accent); }
+.weetje { background: rgba(29, 233, 198, .08); border: 1px dashed var(--accent2); }
+.opdracht > p:first-child > strong:first-child,
+.weetje > p:first-child > strong:first-child { display: none; }              /* the label comes from ::before */
+.opdracht::before, .weetje::before { display: block; font-family: var(--display); font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .3rem; }
+.opdracht::before { content: "Zijmissie"; color: var(--accent); }
+.weetje::before { content: "Loading tip"; color: var(--accent2); }

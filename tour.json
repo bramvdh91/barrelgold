@@ -1,5 +1,5 @@
 {
-  "theme": "gta",
+  "theme": "barrel",
   "kml": "2de_Barrel_Gold_Race.kml",
   "layers": [
     "Route deel 1",
@@ -23,5 +23,7 @@
   ],
   "via_layer": "",
   "my_maps_url": "https://www.google.com/maps/d/edit?mid=10Hv82_pSch4sVy-zYCWAy_76mKiA27A&usp=sharing",
-  "background": "background.json"
+  "background": "background.json",
+  "logo": "images/barrel-logo.png",
+  "logo_alt": "2de Barrel Gold Race, Internationale"
 }

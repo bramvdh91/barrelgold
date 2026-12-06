@@ -11,12 +11,15 @@ Turns your My Maps route into one mobile web page: for every part of the route a
 | `tour.md` | The page itself: your text plus `{{deel ...}}` markers | Yes |
 | `tour-draft.md` | Written by `--draft` from your pin descriptions. Never overwrites `tour.md` | Copy from it |
 | `site.css` | Fonts and colours (Tufte-ish), map and button styles | To taste |
-| `gta.css` | Optional second theme: neon dusk, "Missie" wording (see Themes) | To taste |
+| `gta.css` | Optional theme: neon dusk, "Missie" wording (see Themes) | To taste |
+| `barrel.css` | Optional theme: the tour's own look, from Bas' logo and colours (see Themes) | To taste |
 | `fetch_background.py` | Downloads rivers, main roads, border and towns from OpenStreetMap | Run once |
 | `background.json` | Its result (not included until you run it) | No |
 | `build_site.py` | The generator (standard library only) | No |
 | `docs/` | The generated site. Safe to delete and rebuild | No |
-| `images/`, `et-book/`, `fonts/` | Optional. Copied into `docs/` if present | |
+| `images/barrel-logo.png` | The tour logo by Bas (700 px, transparent corners) | Replace to change logo |
+| `fonts/` | Inter (OFL licence, subset to Latin) for the barrel theme; optional `MonstroSolid.woff2` | |
+| `et-book/` | Optional, for the tufte theme. Copied into `docs/` if present | |
 
 ## Build
 
@@ -78,6 +81,19 @@ python3 build_site.py --theme gta
 ```
 
 `gta.css` is loaded on top of `site.css`. The wording changes with the theme: "Deel 3" becomes "Missie 3/16", the buttons become "Start missie" and "Missie geslaagd?", and marking a part shows a "Missie geslaagd" banner. Override any word with `"labels"` in `tour.json`, for example `"labels": {"part": "Etappe", "banner": ""}` (an empty banner switches it off). Keys: `part`, `heading`, `start`, `mark`, `marked`, `next`, `goto`, `hint`, `banner`.
+
+### The barrel theme
+
+`python3 build_site.py --theme barrel`, or `"theme": "barrel"` in `tour.json`. It follows Bas' brief:
+
+- **Colours:** `#f5c443` page, `#000000` for text, strips and buttons, `#877852` (khaki) for lines and decoration. All three are variables at the top of `barrel.css`. Khaki is too pale for small text on yellow (contrast 2.7, where 4.5 is the minimum), so text uses a darker derived khaki, `#5a4f33` (4.9). On black, plain khaki is fine (4.8). Black on yellow is 12.9.
+- **Fonts:** Inter for running text, self-hosted in `fonts/` (four small files, so no Google request). Headings use Inter Black in capitals.
+- **Logo:** `tour.json` has `"logo"` and `"logo_alt"`. The logo sits in a black block at the top, and doubles as the browser-tab icon. The page background colour also sets the phone's browser bar to yellow.
+- **Wording:** "Etappe 3/16", "Start etappe", "Etappe gereden", and a "Proost!" banner when you mark one done. Same override mechanism as before (`"labels"`).
+- **Map:** a black card with the route in yellow and white, finished parts in dull khaki, rivers and roads in khaki.
+- **No dark mode** in this theme: the brand yellow does not invert well.
+
+**MonstroSolid (the lettering in the logo).** It is not used for headings, because the visitors' phones do not have it, and a font can only be served from a website with a web licence from its maker. The logo already carries that lettering as drawn shapes. If Bas has a web licence, put `MonstroSolid.woff2` (and/or `.woff`) in `fonts/`: the build detects it and uses it for the headings and buttons.
 
 In the gta theme, `::: opdracht` blocks show as "Zijmissie" and `::: weetje` blocks as "Loading tip". The label words come from `gta.css`, so edit them there. Your intro text in `tour.md` is not changed by the theme, so write "missie" there yourself.
 

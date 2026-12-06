@@ -1,0 +1,124 @@
+/* "Barrel Gold Race" theme: loaded after site.css (python3 build_site.py --theme barrel).
+   Built around the tour logo by Bas: black, warm yellow and khaki, with Inter for all text.
+   Colours come from Bas' brief. Change them in the :root block below, nowhere else.
+
+   Headline font: the logo lettering (MonstroSolid) is not embedded here, because a font needs a
+   web licence before it can be served from a website. Until then headings use Inter Black.
+   If Bas has a web licence, save the files as fonts/MonstroSolid.woff2 (and/or .woff): they are
+   picked up automatically by the build, no other change needed. */
+
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap;
+  src: local("Inter Regular"), local("Inter-Regular"), url("fonts/Inter-Regular.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-style: italic; font-display: swap;
+  src: local("Inter Italic"), local("Inter-Italic"), url("fonts/Inter-Italic.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap;
+  src: local("Inter SemiBold"), local("Inter-SemiBold"), url("fonts/Inter-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 900; font-style: normal; font-display: swap;
+  src: local("Inter Black"), local("Inter-Black"), url("fonts/Inter-Black.woff") format("woff"); }
+
+:root, :root:root {
+  color-scheme: light;               /* the brand yellow does not invert well, so no dark mode */
+  --yellow: #f5c443;                 /* Bas: page colour and accents */
+  --khaki: #877852;                  /* Bas: for lines and decoration, and for text on black only */
+  --khaki-text: #5a4f33;             /* darker khaki for small text on yellow (contrast 4.9, plain khaki: 2.7) */
+  --black: #000000;
+  --white: #ffffff;
+
+  --paper: var(--yellow);
+  --ink: var(--black);
+  --muted: var(--khaki-text);
+  --rule: rgba(0, 0, 0, .25);
+  --accent: var(--black);
+  --water: #6b5e3c;  /* map: rivers */
+  --road: #403926;   /* map: main roads */
+
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "MonstroSolid", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html { background: var(--paper); }
+body {
+  max-width: 36rem; padding: 1rem 1rem 5rem;
+  font-family: var(--body); font-size: 1.05rem; line-height: 1.55; font-weight: 400;
+  font-feature-settings: "calt", "kern";
+}
+a { text-decoration-thickness: .12em; text-underline-offset: .15em; }
+
+/* ---- logo block ---- */
+.hero { display: flex; justify-content: center; padding: .9rem 1rem .8rem; background: var(--black); border-radius: 14px; }
+.hero .logo { display: block; width: min(52vw, 11.5rem); height: auto; }
+header#title-block-header { margin: 0 0 1.6rem; }
+h1.title { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+p.subtitle {
+  margin: .9rem 0 0; text-align: center; font-style: normal; font-weight: 600; font-size: .8rem;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+}
+
+/* ---- part headings: a black strip, like the lettering on the sticker ---- */
+h2, h3 { font-family: var(--display); font-style: normal; font-weight: 900; text-transform: uppercase; }
+h2 {
+  margin: 3rem 0 .9rem; padding: .75rem .9rem .7rem; border-radius: .4rem;
+  background: var(--black); color: var(--yellow);
+  font-size: 1.2rem; line-height: 1.15; letter-spacing: .01em; text-wrap: balance;
+}
+h3 { font-size: 1.05rem; margin: 1.6rem 0 .4rem; }
+
+/* ---- the big button: black on yellow, readable in sunlight ---- */
+p.nav a {
+  background: var(--black); color: var(--yellow); border: 0; border-radius: .4rem;
+  font-family: var(--display); font-weight: 900; font-size: 1.1rem; letter-spacing: .03em; text-transform: uppercase;
+}
+p.nav a span { color: var(--white); opacity: .85; font-family: var(--body); font-weight: 600; font-size: .9rem; letter-spacing: 0; text-transform: none; }
+p.nav a:active { background: var(--white); color: var(--black); }
+p.nav a:active span { color: var(--black); }
+
+/* ---- overview map: a black card, like the logo's night side ---- */
+.kaartsvg { background: var(--black); border-radius: 14px; margin: 1.4rem 0 .6rem; }
+.kaartsvg .bg .water { stroke: var(--water); stroke-width: 2.2; }
+.kaartsvg .bg .road { stroke: var(--road); stroke-width: 1.4; }
+.kaartsvg .bg .border { stroke: #6b5e3c; stroke-width: .9; }
+.kaartsvg .bg text { fill: #b3a374; font-family: var(--body); font-style: normal; font-weight: 600; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.seg-a .line { stroke: var(--yellow); }
+.seg-b .line { stroke: var(--white); }
+.seg .num text { font-family: var(--body); font-weight: 900; font-size: 12px; stroke: var(--black); stroke-width: 3.5px; }
+.seg-a .num text { fill: var(--yellow); }
+.seg-b .num text { fill: var(--white); }
+.seg.done .line { stroke: #6b5e3c; }
+.seg.done .num text { fill: var(--khaki); }
+.kaartsvg .end { fill: var(--yellow); }
+.kaartsvg .endlabel { fill: var(--yellow); font-family: var(--body); font-style: normal; font-weight: 900; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.kaartinfo { color: var(--ink); font-weight: 600; font-size: .95rem; }
+.kaartinfo a { color: var(--ink); }
+p.osm { color: var(--khaki-text); }
+
+/* ---- "gereden" button and the cheer ---- */
+p.klaar button {
+  font-family: var(--body); font-weight: 600; font-size: .95rem; color: var(--ink);
+  background: transparent; border: 2px solid var(--black); border-radius: .4rem; padding: .55rem .9rem;
+}
+p.klaar button.on { background: var(--black); color: var(--yellow); }
+
+.toast {
+  display: none; position: fixed; left: 50%; top: 22%; z-index: 10; transform: translateX(-50%);
+  padding: .8rem 1.6rem; white-space: nowrap; background: var(--black); color: var(--yellow);
+  border: 3px solid var(--white); border-radius: .4rem;
+  font-family: var(--display); font-weight: 900; font-size: 1.8rem; letter-spacing: .06em; text-transform: uppercase;
+}
+.toast.show { display: block; animation: pop 2.2s ease forwards; }
+@keyframes pop { 0% { opacity: 0; transform: translateX(-50%) scale(.9); } 12% { opacity: 1; transform: translateX(-50%) scale(1.03); }
+  20% { transform: translateX(-50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .toast.show { animation: none; opacity: 1; } }
+
+/* ---- your texts: task = white card with a black tag, fact = khaki-edged note ---- */
+.opdracht, .weetje { margin: 1.2rem 0 1.5rem; padding: .9rem 1rem; border-radius: .5rem; font-size: 1rem; line-height: 1.5; }
+.opdracht { background: var(--white); border: 2px solid var(--black); }
+.weetje { background: rgba(255, 255, 255, .38); border: 0; border-left: 5px solid var(--khaki); border-radius: 0 .5rem .5rem 0; }
+.opdracht p, .weetje p { margin: 0 0 .6rem; }
+.opdracht p:last-child, .weetje p:last-child { margin-bottom: 0; }
+.opdracht > p:first-child > strong:first-child,
+.weetje > p:first-child > strong:first-child {
+  display: inline-block; margin-right: .35rem; padding: .08rem .5rem; border-radius: .25rem;
+  font-family: var(--display); font-weight: 900; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; vertical-align: .08em;
+}
+.opdracht > p:first-child > strong:first-child { background: var(--black); color: var(--yellow); }
+.weetje > p:first-child > strong:first-child { background: var(--khaki-text); color: var(--white); }
