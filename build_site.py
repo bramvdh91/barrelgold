@@ -30,10 +30,15 @@ LABELS = {
                "mark": "Etappe gereden", "marked": "Gereden ✓ (tik om te wissen)",
                "next": "Volgende etappe: {n}", "goto": "Naar deze etappe →",
                "hint": "Tik op een etappe voor details. Grijs is gereden.", "banner": "Proost!"},
+    "barrel-dark": {"part": "Etappe", "heading": "{part} {n}/{total}: {title}", "start": "Start etappe →",
+               "mark": "Etappe gereden", "marked": "Gereden ✓ (tik om te wissen)",
+               "next": "Volgende etappe: {n}", "goto": "Naar deze etappe →",
+               "hint": "Tik op een etappe voor details. Grijs is gereden.", "banner": "Proost!"},
 }
 
 # Per theme: show the logo (tour.json "logo") above the page, and the browser-bar colour on phones.
-THEMES = {"tufte": {}, "gta": {}, "barrel": {"logo": True, "theme_color": "#f5c443"}}
+THEMES = {"tufte": {}, "gta": {}, "barrel": {"logo": True, "theme_color": "#f5c443"},
+          "barrel-dark": {"logo": True, "theme_color": "#121417"}}
 
 
 def hav(a, b):
@@ -485,7 +490,7 @@ def main():
     ap.add_argument("--config", default="tour.json")
     ap.add_argument("--text", default="tour.md")
     ap.add_argument("--out", default="docs")      # GitHub Pages can serve the /docs folder
-    ap.add_argument("--theme", help="tufte (standaard), gta of barrel; overschrijft 'theme' in tour.json")
+    ap.add_argument("--theme", help="tufte (standaard), gta, barrel of barrel-dark; overschrijft 'theme' in tour.json")
     ap.add_argument("--draft", action="store_true", help="schrijf tour-draft.md uit de pinbeschrijvingen")
     a = ap.parse_args()
 

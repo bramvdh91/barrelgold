@@ -13,6 +13,7 @@ Turns your My Maps route into one mobile web page: for every part of the route a
 | `site.css` | Fonts and colours (Tufte-ish), map and button styles | To taste |
 | `gta.css` | Optional theme: neon dusk, "Missie" wording (see Themes) | To taste |
 | `barrel.css` | Optional theme: the tour's own look, from Bas' logo and colours (see Themes) | To taste |
+| `barrel-dark.css` | Optional theme: dark variant of the barrel look, after Bas' Gemini page (see Themes) | To taste |
 | `fetch_background.py` | Downloads rivers, main roads, border and towns from OpenStreetMap | Run once |
 | `background.json` | Its result (not included until you run it) | No |
 | `build_site.py` | The generator (standard library only) | No |
@@ -74,7 +75,7 @@ Google Maps data cannot be used for this: its terms do not allow extracting map 
 
 ## Themes
 
-The page has two looks. `tufte` is the default. For the neon-dusk look, set `"theme": "gta"` in `tour.json` or run:
+The page has four looks. `tufte` is the default. For the neon-dusk look, set `"theme": "gta"` in `tour.json` or run:
 
 ```
 python3 build_site.py --theme gta
@@ -89,11 +90,21 @@ python3 build_site.py --theme gta
 - **Colours:** `#f5c443` page, `#000000` for text, strips and buttons, `#877852` (khaki) for lines and decoration. All three are variables at the top of `barrel.css`. Khaki is too pale for small text on yellow (contrast 2.7, where 4.5 is the minimum), so text uses a darker derived khaki, `#5a4f33` (4.9). On black, plain khaki is fine (4.8). Black on yellow is 12.9.
 - **Fonts:** Inter for running text, self-hosted in `fonts/` (four small files, so no Google request). Headings use Inter Black in capitals.
 - **Logo:** `tour.json` has `"logo"` and `"logo_alt"`. The logo sits in a black block at the top, and doubles as the browser-tab icon. The page background colour also sets the phone's browser bar to yellow.
+- **Navigation button:** a black pill (fully rounded), under a black strip with small corners, so the two differ in shape.
 - **Wording:** "Etappe 3/16", "Start etappe", "Etappe gereden", and a "Proost!" banner when you mark one done. Same override mechanism as before (`"labels"`).
 - **Map:** a black card with the route in yellow and white, finished parts in dull khaki, rivers and roads in khaki.
 - **No dark mode** in this theme: the brand yellow does not invert well.
 
 **MonstroSolid (the lettering in the logo).** It is not used for headings, because the visitors' phones do not have it, and a font can only be served from a website with a web licence from its maker. The logo already carries that lettering as drawn shapes. If Bas has a web licence, put `MonstroSolid.woff2` (and/or `.woff`) in `fonts/`: the build detects it and uses it for the headings and buttons.
+
+### The barrel-dark theme
+
+`python3 build_site.py --theme barrel-dark`, or `"theme": "barrel-dark"` in `tour.json`. A dark alternative to `barrel`, after the page Bas made with Gemini. It uses the same logo, Inter fonts and wording ("Etappe"), and has its own colours in the `:root` block of `barrel-dark.css`:
+
+- **Colours:** charcoal page (`#121417`), cards `#191c21`, gold `#f5c443` for titles, route and buttons, red for the "Opdracht" label, grey for facts.
+- **Navigation button:** a solid gold pill, so it differs clearly from the plain gold part title. In `barrel` the button is a black pill under a black strip with small corners.
+- **Map:** dark card, gold route, solid blue rivers and grey roads (no transparency, so overlaps do not darken), finished parts grey.
+- **Dark only:** no light mode.
 
 In the gta theme, `::: opdracht` blocks show as "Zijmissie" and `::: weetje` blocks as "Loading tip". The label words come from `gta.css`, so edit them there. Your intro text in `tour.md` is not changed by the theme, so write "missie" there yourself.
 
