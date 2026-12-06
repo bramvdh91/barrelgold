@@ -1,2 +1,98 @@
-# barrelgold
-Content for Barrel Gold Race
+# Tour page: 2de Barrel Gold Race
+
+Turns your My Maps route into one mobile web page: for every part of the route a heading, a button that opens Google Maps, and your own text (facts, tasks). Published with GitHub Pages.
+
+## Folder contents
+
+| File | What it is | Edit it? |
+|---|---|---|
+| `2de_Barrel_Gold_Race.kml` | Export from My Maps (put it in this folder) | Re-export after changing the map |
+| `tour.json` | Which route layers to use, which layer holds the stops, link settings | Yes |
+| `tour.md` | The page itself: your text plus `{{deel ...}}` markers | Yes |
+| `tour-draft.md` | Written by `--draft` from your pin descriptions. Never overwrites `tour.md` | Copy from it |
+| `site.css` | Fonts and colours (Tufte-ish), map and button styles | To taste |
+| `fetch_background.py` | Downloads rivers, main roads, border and towns from OpenStreetMap | Run once |
+| `background.json` | Its result (not included until you run it) | No |
+| `build_site.py` | The generator (standard library only) | No |
+| `docs/` | The generated site. Safe to delete and rebuild | No |
+| `images/`, `et-book/` | Optional. Copied into `docs/` if present | |
+
+## Build
+
+```
+brew install pandoc      # once
+python3 build_site.py            # builds docs/index.html
+python3 build_site.py --draft    # writes tour-draft.md from the pin descriptions in the KML
+```
+
+Open `docs/index.html` in a browser, then check every button **on a phone**.
+
+## Stops and parts
+
+The pins in the My Maps layer named in `stops_layer` (in `tour.json`) are your stops. The script puts them in route order, and a *part* is the stretch between two consecutive stops. Each part gets one Google Maps link with at most 3 waypoints, which keeps Google from shortcutting your route. Parts longer than `warn_km` (default 15) get a warning: add a pin in My Maps.
+
+- **Edit the map, re-export, rebuild.** The KML stays the single source for where the stops are.
+- **Pins more than `max_off_km` (default 200 m) from the route** are skipped, with a message. Move the pin onto the road. Pins 100-200 m away work, but the part ends at the nearest point of the line.
+- **`skip`**: pin names that should not be a stop (for example a route-shaping point). Text about them can still go in the nearby part.
+- **`names`**: display names, by id. The id is the pin name in lowercase without accents, e.g. `"start-herkenrode": "Herkenrode"`.
+- The first and last stop are the two ends of the route. A route that passes a pin twice is not supported in this mode; use an explicit `"stops"` list instead (`{"id": "x", "pin": "Pin name", "name": "Shown name"}` or `"at": [lat, lon]`, in route order).
+
+## Writing tour.md
+
+- `--draft` is the quickest start: it writes a `{{deel ...}}` marker for every part, plus the description of the pin where the part *ends* (a question becomes an `::: opdracht` block, anything else a `::: weetje` block).
+- `{{deel id}}` inserts the heading and Maps button of the part that *starts* at that stop.
+- `{{kaart}}` inserts the overview map (see below). `{{overzicht}}` inserts a plain list of all parts. `{{mymaps}}` inserts a button to your My Maps overview (set `my_maps_url` in `tour.json`).
+- Text under a part is for the stop where that part ends: read it on arrival.
+- Facts and tasks:
+
+  ```
+  ::: opdracht
+  **Opdracht.** Take a team photo at the church.
+  :::
+  ```
+
+  Use `::: weetje` for facts. Images go in `images/` and are referenced as `![](images/foto.jpg)`.
+
+## Overview map
+
+`{{kaart}}` draws your route as numbered segments. Tapping a segment shows its title and a link to that part. Every part has a "Markeer als gereden" button: finished parts turn grey on the map, and a "Ga verder" button jumps to the next unfinished part. This is remembered in the browser of that phone, without an account.
+
+**Background (rivers, main roads, the border, towns).** The data comes from OpenStreetMap, not from a drawing:
+
+```
+python3 fetch_background.py    # needs internet; writes background.json
+python3 build_site.py
+```
+
+Run it once. Without `background.json` the map is drawn on a blank background. The page then shows "© OpenStreetMap-bijdragers", which the licence requires. If the download fails, the script prints the query to paste into overpass-turbo.eu instead. Roads and rivers can be changed in the query inside `fetch_background.py`.
+
+Google Maps data cannot be used for this: its terms do not allow extracting map data for your own drawings.
+
+## Forcing the route through a place
+
+If Google shortcuts a part, force a waypoint where it goes wrong:
+
+- **`"via": [[lat, lon], ...]`** in `tour.json`: coordinates (right-click a spot in Google Maps to copy them). Each one is snapped to the nearest point of your route.
+- **`"via_layer": "Via"`**: or put the pins in a separate My Maps layer with that name, and every pin there is forced.
+
+A forced point takes one of the part's `via_per_part` waypoints (default 3), and the rest are placed automatically. If a part needs more than 3 forced points, cut it with an extra stop instead.
+
+## Link settings (`tour.json`)
+
+- `via_per_part` (default 3): waypoints per link. Google honours few more in mobile browsers.
+- `from_here` (default false): leave out the starting point, so Google starts from the phone's current location. Handy at a stop, but the route no longer starts exactly where you drew it.
+- `navigate` (default false): ask Google to start turn-by-turn straight away. Ignored where unsupported.
+
+## Publish on GitHub Pages
+
+1. Create a new **public** repo (e.g. `barrel`) and push this folder.
+2. In the repo: **Settings → Pages → Deploy from a branch → `main` and `/docs`**.
+3. The page appears at `https://<you>.github.io/barrel/`. After each change, run the build, commit `docs/` and push.
+
+Note that a public repo also exposes `tour.md` and the KML to anyone who looks.
+
+## Before the day
+
+1. Open every button on a phone, in the Maps app. Check that it follows your road. Add stops where it does not.
+2. Open the page once on wifi, and keep a screenshot of each part as a fallback. Dead spots exist in the hills.
+3. Check parking at each stop.

@@ -1,0 +1,25 @@
+{
+  "kml": "2de_Barrel_Gold_Race.kml",
+  "layers": [
+    "Route deel 1",
+    "Route van Bottelarij",
+    "Route van Kasteelstraat 6",
+    "Route van Gulpener Brouwerij"
+  ],
+  "stops_layer": "Stops, taken",
+  "skip": [],
+  "names": {},
+  "max_off_km": 0.2,
+  "via_per_part": 3,
+  "from_here": false,
+  "navigate": false,
+  "warn_km": 15,
+  "via": [
+    [
+      50.8092592,
+      5.3304177
+    ]
+  ],
+  "via_layer": "",
+  "my_maps_url": "https://www.google.com/maps/d/edit?mid=10Hv82_pSch4sVy-zYCWAy_76mKiA27A&usp=sharing"
+}

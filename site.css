@@ -1,0 +1,109 @@
+/* Tufte-inspired page for phones. Uses ET Book if the et-book folder (from the tufte-css
+   repository) sits next to this file; otherwise Palatino / Georgia. */
+
+@font-face {
+  font-family: "et-book";
+  src: url("et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff") format("woff");
+  font-weight: normal; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "et-book";
+  src: url("et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff");
+  font-weight: normal; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "et-book";
+  src: url("et-book/et-book-bold-line-figures/et-book-bold-line-figures.woff") format("woff");
+  font-weight: bold; font-style: normal; font-display: swap;
+}
+
+:root {
+  --paper: #fffff8;   /* Tufte's cream */
+  --ink: #111111;
+  --muted: #5f5f58;
+  --rule: #d8d8cf;
+  --accent: #8a1c1c;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #161614; --ink: #ecece4; --muted: #a3a39a; --rule: #3a3a35; --accent: #e0877f; }
+}
+
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body {
+  max-width: 36rem; margin: 0 auto; padding: 1.2rem 1.1rem 5rem;
+  color: var(--ink);
+  font-family: "et-book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 1.15rem; line-height: 1.5;
+}
+
+/* ---- headings: roman text, italic headings, no bold ---- */
+h1, h2, h3 { font-weight: 400; font-style: italic; line-height: 1.15; }
+header#title-block-header { margin: 2.5rem 0 2rem; }
+h1.title { font-size: 2.3rem; margin: 0 0 .2em; }
+p.subtitle { font-size: 1.3rem; font-style: italic; color: var(--muted); margin: 0; }
+h2 { font-size: 1.55rem; margin: 3.2rem 0 .8rem; }
+h3 { font-size: 1.2rem; margin: 1.8rem 0 .4rem; }
+p, li { margin: 0 0 1rem; }
+ul { padding-left: 1.2rem; }
+a { color: inherit; text-decoration-thickness: .06em; text-underline-offset: .15em; }
+img { max-width: 100%; height: auto; }
+
+/* ---- the navigation button: big enough to tap while parked ---- */
+p.nav { margin: 1rem 0 1.6rem; }
+p.nav a {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1rem 1.1rem; border: 1.5px solid var(--ink); border-radius: .4rem;
+  color: var(--ink); text-decoration: none; font-style: normal;
+}
+p.nav a span { color: var(--muted); font-size: .9em; font-variant-numeric: tabular-nums; }
+p.nav a:active { background: var(--ink); color: var(--paper); }
+p.nav a:active span { color: inherit; }
+
+/* ---- your facts and tasks ---- */
+.weetje, .opdracht { margin: 1.2rem 0 1.5rem; padding-left: 1rem; font-size: 1rem; line-height: 1.45; }
+.weetje { border-left: 1px solid var(--muted); }
+.opdracht { border-left: 3px solid var(--accent); }
+.weetje p, .opdracht p { margin: 0 0 .6rem; }
+.weetje p:last-child, .opdracht p:last-child { margin-bottom: 0; }
+.weetje > p:first-child > strong:first-child,
+.opdracht > p:first-child > strong:first-child {
+  font-weight: 400; font-variant: small-caps; letter-spacing: .06em; font-size: 1.08em;
+}
+.opdracht > p:first-child > strong:first-child { color: var(--accent); }
+
+/* ---- overview map ---- */
+:root { --water: #a9c4d4; --road: #cfcfc4; }
+@media (prefers-color-scheme: dark) { :root { --water: #3d5565; --road: #44443d; } }
+.kaartsvg { display: block; width: 100%; height: auto; margin: 1rem 0 .3rem; }
+.kaartsvg .bg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.kaartsvg .bg .water { stroke: var(--water); stroke-width: 2; }
+.kaartsvg .bg .road { stroke: var(--road); stroke-width: 1.3; }
+.kaartsvg .bg .border { stroke: var(--muted); stroke-width: .8; stroke-dasharray: 3 3; }
+.kaartsvg .bg text { font-size: 11px; font-style: italic; fill: var(--muted); text-anchor: middle; }
+.seg { cursor: pointer; }
+.seg .line { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.seg-a .line { stroke: var(--ink); }
+.seg-b .line { stroke: var(--accent); }
+.seg .hit { fill: none; stroke: transparent; stroke-width: 24; stroke-linecap: round; pointer-events: stroke; }
+.seg .num circle { fill: transparent; stroke: none; }
+.seg .num text {
+  font-size: 12px; text-anchor: middle; dominant-baseline: central;
+  paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round;
+}
+.seg-a .num text { fill: var(--ink); }
+.seg-b .num text { fill: var(--accent); }
+.seg.next .line { stroke-width: 6; }
+.seg.sel .line { stroke-width: 7; }
+.seg.done .line { stroke: var(--rule); }
+.seg.done .num text { fill: var(--muted); }
+.kaartsvg .end { fill: var(--ink); }
+.kaartsvg .endlabel { font-size: 12px; font-style: italic; fill: var(--ink); text-anchor: middle; }
+.kaartinfo { min-height: 3rem; font-size: 1rem; color: var(--muted); margin: 0 0 .8rem; }
+.kaartinfo a { color: var(--ink); white-space: nowrap; }
+p.osm { font-size: .8rem; color: var(--muted); margin: 0 0 1rem; }
+p.klaar { margin: 0 0 1.2rem; }
+p.klaar button {
+  font: inherit; font-size: .95rem; color: var(--muted); background: none;
+  border: 1px solid var(--rule); border-radius: .4rem; padding: .55rem .9rem;
+}
+p.klaar button.on { color: var(--ink); border-color: var(--ink); }
