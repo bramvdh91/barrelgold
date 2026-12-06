@@ -21,5 +21,6 @@
     ]
   ],
   "via_layer": "",
-  "my_maps_url": "https://www.google.com/maps/d/edit?mid=10Hv82_pSch4sVy-zYCWAy_76mKiA27A&usp=sharing"
+  "my_maps_url": "https://www.google.com/maps/d/edit?mid=10Hv82_pSch4sVy-zYCWAy_76mKiA27A&usp=sharing",
+  "background": "background.json"
 }
