@@ -144,15 +144,22 @@ Achtergrond: © OpenStreetMap-bijdragers
 <a href="#deel-start-herkenrode">Volgende etappe: 1<span>↓</span></a>
 </p>
 <script>(function(){
-var KEY='tour-klaar',parts=[{"id": "start-herkenrode", "n": 1, "title": "Start: Herkenrode → Stookkot", "km": "6,9"}, {"id": "stookkot", "n": 2, "title": "Stookkot → Tegelrij", "km": "6,0"}, {"id": "tegelrij", "n": 3, "title": "Tegelrij → Kortenbos", "km": "6,4"}, {"id": "kortenbos", "n": 4, "title": "Kortenbos → Lunch: parkeren", "km": "8,6"}, {"id": "lunch-parkeren", "n": 5, "title": "Lunch: parkeren → Oeterslovenstraat", "km": "4,4"}, {"id": "oeterslovenstraat", "n": 6, "title": "Oeterslovenstraat → Helshoven", "km": "5,6"}, {"id": "helshoven", "n": 7, "title": "Helshoven → Heirbaan", "km": "5,4"}, {"id": "heirbaan", "n": 8, "title": "Heirbaan → Loonse Stroop", "km": "5,4"}, {"id": "loonse-stroop", "n": 9, "title": "Loonse Stroop → Kasteel Gors", "km": "5,2"}, {"id": "kasteel-gors", "n": 10, "title": "Kasteel Gors → Alden Biesen", "km": "10,6"}, {"id": "alden-biesen", "n": 11, "title": "Alden Biesen → Emmaplein", "km": "13,8"}, {"id": "emmaplein", "n": 12, "title": "Emmaplein → Kerk Reijmerstok", "km": "17,7"}, {"id": "kerk-reijmerstok", "n": 13, "title": "Kerk Reijmerstok → Gulpener Brouwerij", "km": "4,4"}, {"id": "gulpener-brouwerij", "n": 14, "title": "Gulpener Brouwerij → Schweiberg", "km": "7,1"}, {"id": "schweiberg", "n": 15, "title": "Schweiberg → Heijenrath", "km": "3,3"}, {"id": "heijenrath", "n": 16, "title": "Heijenrath → Restaurant Du Nord", "km": "5,9"}],L={"part": "Etappe", "heading": "{part} {n}/{total}: {title}", "start": "Start etappe →", "mark": "Etappe gereden", "marked": "Gereden ✓ (tik om te wissen)", "next": "Volgende etappe: {n}", "goto": "Naar deze etappe →", "hint": "Tik op een etappe voor details. Grijs is gereden.", "banner": "Proost!"};
+var KEY='tour-klaar',parts=[{"id": "start-herkenrode", "n": 1, "title": "Start: Herkenrode → Stookkot", "km": "6,9"}, {"id": "stookkot", "n": 2, "title": "Stookkot → Tegelrij", "km": "6,0"}, {"id": "tegelrij", "n": 3, "title": "Tegelrij → Kortenbos", "km": "6,4"}, {"id": "kortenbos", "n": 4, "title": "Kortenbos → Lunch: parkeren", "km": "8,6"}, {"id": "lunch-parkeren", "n": 5, "title": "Lunch: parkeren → Oeterslovenstraat", "km": "4,4"}, {"id": "oeterslovenstraat", "n": 6, "title": "Oeterslovenstraat → Helshoven", "km": "5,6"}, {"id": "helshoven", "n": 7, "title": "Helshoven → Heirbaan", "km": "5,4"}, {"id": "heirbaan", "n": 8, "title": "Heirbaan → Loonse Stroop", "km": "5,4"}, {"id": "loonse-stroop", "n": 9, "title": "Loonse Stroop → Kasteel Gors", "km": "5,2"}, {"id": "kasteel-gors", "n": 10, "title": "Kasteel Gors → Alden Biesen", "km": "10,6"}, {"id": "alden-biesen", "n": 11, "title": "Alden Biesen → Emmaplein", "km": "13,8"}, {"id": "emmaplein", "n": 12, "title": "Emmaplein → Kerk Reijmerstok", "km": "17,7"}, {"id": "kerk-reijmerstok", "n": 13, "title": "Kerk Reijmerstok → Gulpener Brouwerij", "km": "4,4"}, {"id": "gulpener-brouwerij", "n": 14, "title": "Gulpener Brouwerij → Schweiberg", "km": "7,1"}, {"id": "schweiberg", "n": 15, "title": "Schweiberg → Heijenrath", "km": "3,3"}, {"id": "heijenrath", "n": 16, "title": "Heijenrath → Restaurant Du Nord", "km": "5,9"}],L={"part": "Etappe", "heading": "{part} {n}/{total}: {title}", "start": "Start etappe →", "mark": "Etappe gereden", "marked": "Gereden ✓ (tik om te wissen)", "next": "Volgende etappe: {n}", "goto": "Naar deze etappe →", "hint": "Tik op een etappe voor details. Grijs is gereden.", "banner": "Proost!", "image": "images/lets-go-okay-lets-go.gif"};
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
 function each(sel,f){Array.prototype.forEach.call(document.querySelectorAll(sel),f)}
-function toast(msg){
+function imgFor(id){var m=L.images,i;
+if(m&&!Array.isArray(m)&&m[id])return m[id];
+if(Array.isArray(m)&&m.length){for(i=0;i<parts.length;i++)if(parts[i].id===id)return m[i%m.length]}
+return L.image||''}
+function toast(msg,id){var src=imgFor(id);
 var t=document.getElementById('toast');
 if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}
-t.textContent=msg;t.classList.remove('show');void t.offsetWidth;t.classList.add('show');
-clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2200)}
+t.textContent='';
+if(src){var im=document.createElement('img');im.alt=msg||'';im.src=src+(src.indexOf('?')<0?'?':'&')+Date.now();t.appendChild(im);t.classList.add('img')}
+else{t.textContent=msg;t.classList.remove('img')}
+t.classList.remove('show');void t.offsetWidth;t.classList.add('show');
+clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},src?3000:2200)}
 function render(){
 var done=load(),next=null;
 parts.forEach(function(p){
@@ -177,7 +184,7 @@ document.addEventListener('DOMContentLoaded',function(){
 each('.seg',function(e){e.addEventListener('click',function(ev){ev.preventDefault();select(e.getAttribute('data-seg'))})});
 each('button[data-done]',function(b){b.addEventListener('click',function(){
 var id=b.getAttribute('data-done'),d=load(),i=d.indexOf(id);
-if(i>=0)d.splice(i,1);else{d.push(id);if(L.banner)toast(L.banner)}save(d);render()})});
+if(i>=0)d.splice(i,1);else{d.push(id);if(L.banner||imgFor(id))toast(L.banner,id)}save(d);render()})});
 render();
 });
 })();</script>

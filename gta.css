@@ -82,3 +82,7 @@ p.klaar button.on { color: #12071f; background: var(--accent2); }
 .opdracht::before, .weetje::before { display: block; font-family: var(--display); font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .3rem; }
 .opdracht::before { content: "Zijmissie"; color: var(--accent); }
 .weetje::before { content: "Loading tip"; color: var(--accent2); }
+
+/* image/gif cheer (tour.json "banner_image") */
+.toast.img { padding: .5rem; line-height: 0; }
+.toast.img img { display: block; width: min(70vw, 16rem); height: auto; border-radius: .3rem; }

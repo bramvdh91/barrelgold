@@ -307,11 +307,18 @@ var KEY='tour-klaar',parts=__PARTS__,L=__LABELS__;
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
 function each(sel,f){Array.prototype.forEach.call(document.querySelectorAll(sel),f)}
-function toast(msg){
+function imgFor(id){var m=L.images,i;
+if(m&&!Array.isArray(m)&&m[id])return m[id];
+if(Array.isArray(m)&&m.length){for(i=0;i<parts.length;i++)if(parts[i].id===id)return m[i%m.length]}
+return L.image||''}
+function toast(msg,id){var src=imgFor(id);
 var t=document.getElementById('toast');
 if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}
-t.textContent=msg;t.classList.remove('show');void t.offsetWidth;t.classList.add('show');
-clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2200)}
+t.textContent='';
+if(src){var im=document.createElement('img');im.alt=msg||'';im.src=src+(src.indexOf('?')<0?'?':'&')+Date.now();t.appendChild(im);t.classList.add('img')}
+else{t.textContent=msg;t.classList.remove('img')}
+t.classList.remove('show');void t.offsetWidth;t.classList.add('show');
+clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},src?3000:2200)}
 function render(){
 var done=load(),next=null;
 parts.forEach(function(p){
@@ -336,7 +343,7 @@ document.addEventListener('DOMContentLoaded',function(){
 each('.seg',function(e){e.addEventListener('click',function(ev){ev.preventDefault();select(e.getAttribute('data-seg'))})});
 each('button[data-done]',function(b){b.addEventListener('click',function(){
 var id=b.getAttribute('data-done'),d=load(),i=d.indexOf(id);
-if(i>=0)d.splice(i,1);else{d.push(id);if(L.banner)toast(L.banner)}save(d);render()})});
+if(i>=0)d.splice(i,1);else{d.push(id);if(L.banner||imgFor(id))toast(L.banner,id)}save(d);render()})});
 render();
 });
 })();"""
@@ -519,6 +526,14 @@ def main():
     if theme not in LABELS:
         sys.exit(f"Onbekend thema {theme!r}. Kies uit: {', '.join(LABELS)}")
     L = {**LABELS[theme], **cfg.get("labels", {})}
+    if cfg.get("banner_image"):
+        L["image"] = cfg["banner_image"]
+    if cfg.get("banner_images"):              # list (cycled in route order) or {part id: image}
+        L["images"] = cfg["banner_images"]
+    for img in ([L.get("image")] if L.get("image") else []) + (
+            list(L["images"].values()) if isinstance(L.get("images"), dict) else list(L.get("images") or [])):
+        if not (base / img).exists():
+            print(f"   ! afbeelding {img!r} bestaat niet naast tour.json")
     text = expand(Path(a.text).read_text(encoding="utf-8"), parts, cfg, render_map(parts, stops, pts, bg, L), L)
     css_files = ["site.css"] + ([] if theme == "tufte" else [f"{theme}.css"])
     out = Path(a.out)

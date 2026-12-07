@@ -110,6 +110,16 @@ In the gta theme, `::: opdracht` blocks show as "Zijmissie" and `::: weetje` blo
 
 For the condensed headline font, download Anton (free, OFL licence) and save it as `fonts/Anton-Regular.woff2`. Without it the page falls back to Impact or a system condensed font. Do not use any game's logo or its logo font.
 
+## Cheer image instead of text
+
+When you mark a part as done, the page can show a picture or gif instead of the banner text ("Proost!"). Put the files in `images/` and set, in `tour.json`:
+
+- `"banner_image": "images/proost.gif"`: the same image every time.
+- `"banner_images": ["images/a.gif", "images/b.gif", ...]`: a different image per part, in route order. With fewer images than parts the list starts over.
+- `"banner_images": {"stookkot": "images/a.gif"}`: per part id. Parts not listed use `banner_image`.
+
+The image is shown for 3 seconds, and the banner text becomes its alt text. The build warns about files that do not exist.
+
 ## Forcing the route through a place
 
 If Google shortcuts a part, force a waypoint where it goes wrong:

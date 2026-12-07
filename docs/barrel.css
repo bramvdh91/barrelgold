@@ -65,12 +65,12 @@ h3 { font-size: 1.05rem; margin: 1.6rem 0 .4rem; }
 
 /* ---- the big button: black on yellow, readable in sunlight ---- */
 p.nav a {
-  background: var(--black); color: var(--yellow); border: 0; border-radius: 999px; padding-left: 1.5rem; padding-right: 1.5rem;
+  background: var(--white); color: var(--black); border: 0; border-radius: 999px; padding-left: 1.5rem; padding-right: 1.5rem;
   font-family: var(--display); font-weight: 900; font-size: 1.1rem; letter-spacing: .03em; text-transform: uppercase;
 }
-p.nav a span { color: var(--white); opacity: .85; font-family: var(--body); font-weight: 600; font-size: .9rem; letter-spacing: 0; text-transform: none; }
-p.nav a:active { background: var(--white); color: var(--black); }
-p.nav a:active span { color: var(--black); }
+p.nav a span { color: var(--black); opacity: .7; font-family: var(--body); font-weight: 600; font-size: .9rem; letter-spacing: 0; text-transform: none; }
+p.nav a:active { background: var(--black); color: var(--yellow); }
+p.nav a:active span { color: var(--yellow); }
 
 /* ---- overview map: a black card, like the logo's night side ---- */
 .kaartsvg { background: var(--black); border-radius: 14px; margin: 1.4rem 0 .6rem; }
@@ -111,7 +111,7 @@ p.klaar button.on { background: var(--black); color: var(--yellow); }
 
 /* ---- your texts: task = white card with a black tag, fact = khaki-edged note ---- */
 .opdracht, .weetje { margin: 1.2rem 0 1.5rem; padding: .9rem 1rem; border-radius: .5rem; font-size: 1rem; line-height: 1.5; }
-.opdracht { background: var(--white); border: 2px solid var(--black); }
+.opdracht { background: rgba(255, 255, 255, .55); border: 1px solid rgba(0, 0, 0, .18); }
 .weetje { background: rgba(255, 255, 255, .38); border: 0; border-left: 5px solid var(--khaki); border-radius: 0 .5rem .5rem 0; }
 .opdracht p, .weetje p { margin: 0 0 .6rem; }
 .opdracht p:last-child, .weetje p:last-child { margin-bottom: 0; }
@@ -122,3 +122,7 @@ p.klaar button.on { background: var(--black); color: var(--yellow); }
 }
 .opdracht > p:first-child > strong:first-child { background: var(--black); color: var(--yellow); }
 .weetje > p:first-child > strong:first-child { background: var(--khaki-text); color: var(--white); }
+
+/* image/gif cheer (tour.json "banner_image") */
+.toast.img { padding: .5rem; line-height: 0; }
+.toast.img img { display: block; width: min(70vw, 16rem); height: auto; border-radius: .3rem; }

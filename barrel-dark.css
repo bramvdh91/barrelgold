@@ -104,3 +104,7 @@ p.klaar button.on { background: var(--gold); color: var(--bg); border-color: var
 .opdracht p:last-child, .weetje p:last-child { margin-bottom: 0; }
 .opdracht > p:first-child > strong:first-child { color: var(--task); text-transform: uppercase; letter-spacing: .05em; font-size: .85em; font-weight: 800; }
 .weetje > p:first-child > strong:first-child { color: var(--gold); text-transform: uppercase; letter-spacing: .05em; font-size: .85em; font-weight: 800; }
+
+/* image/gif cheer (tour.json "banner_image") */
+.toast.img { padding: .5rem; line-height: 0; }
+.toast.img img { display: block; width: min(70vw, 16rem); height: auto; border-radius: .3rem; }
