@@ -151,7 +151,9 @@ A forced point takes one of the part's `via_per_part` waypoints (default 3), and
 
 1. Create a new **public** repo (e.g. `barrel`) and push this folder.
 2. In the repo: **Settings → Pages → Deploy from a branch → `main` and `/docs`**.
-3. The page appears at `https://<you>.github.io/barrel/`. After each change, run the build, commit `docs/` and push.
+3. The page appears at `https://<you>.github.io/barrel/`.
+
+**Automatic rebuild.** `.github/workflows/build-site.yml` runs `build_site.py` on GitHub whenever `tour.md` (or `tour.json`, the KML, the CSS, `images/` or `fonts/`) changes on `main`, and commits the new `docs/`. So you can edit `tour.md` straight on github.com (open the file, click the pencil, commit) and the page updates a minute later. Follow it under the repo's **Actions** tab, where **Run workflow** also starts a rebuild by hand. If you edit on your own computer instead, run `git pull` before you start, because the rebuild adds its own commits.
 
 Note that a public repo also exposes `tour.md` and the KML to anyone who looks.
 
