@@ -1,10 +1,20 @@
 ---
 title: "2de Barrel Gold Race"
-subtitle: "Rijd mee en ontdek de streek"
+subtitle: "Echte barrels staan niet in de garage - Mees van de Gevel"
 lang: nl
 ---
 
-Welkom! Bij elk deel tik je op de knop om de navigatie te starten. Onder elk deel staat wat je doet bij aankomst. *Verdwaald? Rijd terug naar het laatste punt en tik opnieuw op de knop.*
+Welkom, lieve vrienden! In mijn inspanningen om bomen te sparen door geen roadbooks af te drukken, heb ik deze pagina ontwikkeld met de hulp van Claude. En vermoedelijk een veelvoud van de milieu-impact van roadbooks gerealiseerd. Sorry daarvoor.
+
+Bij dezen alvast een oprechte dankjewel aan Bas (de échte) voor het ontwerpen van de stickers/logo's voor deze editie en voor zijn kritische blik op de vormgeving van deze navigatiepagina.
+
+**Hoe werkt het nu?**
+De route is opgesplitst in verschillende etappes. Iedere etappe heeft een knop (**start etappe**) die je naar Google Maps leidt voor de route. Aan het eind van iedere etappe kom je terug naar deze pagina voor een vraag, opdracht en/of tip. 
+
+Je hoeft niet telkens te stoppen: het kan ook zijn dat je het antwoord gewoon even moet googelen (of aan chat vragen).
+
+Voor nu een behouden rit, doe rustig, niet drinken en rijden en geen Belgen aaien zonder expliciete toestemming.
+Dank voor uw aandacht.
 
 {{kaart}}
 
