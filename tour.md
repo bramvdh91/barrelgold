@@ -16,9 +16,25 @@ Je hoeft niet telkens te stoppen: het kan ook zijn dat je het antwoord gewoon ev
 Voor nu een behouden rit, doe rustig, niet drinken en rijden en geen Belgen aaien zonder expliciete toestemming.
 Dank voor uw aandacht.
 
+<!--
+Per etappe kun je direct onder {{deel ...}} een korte inleiding zetten. Die komt onder de titel en boven de knop:
+
+  {{deel stookkot}}
+
+  ::: inleiding
+  Je tekst hier. Meerdere alinea's mogen.
+  :::
+
+De verwachte aankomsttijd zet je waar je wilt (meestal bovenaan de tekst bij aankomst):
+
+  {{aankomst ca. 12u15}}
+-->
+
 {{kaart}}
 
 {{deel start-herkenrode}}
+
+Welkom in Hasselt, de hoofdstad van (Belgisch) Limburg. Die hoofdstad had eigenlijk Maastricht moeten zijn, maar daar heeft generaal Dibbets tijdens de Belgische Opstand een stokje voor gestoken. 
 
 ::: opdracht
 **Opdracht.** Wat is er te koop bij het Stookkot?
@@ -37,6 +53,8 @@ Dank voor uw aandacht.
 :::
 
 {{deel kortenbos}}
+
+{{aankomst ca. 12u15}}
 
 ::: weetje
 **Tip:** Bekijk tegenover de Bottelarij zeker even de voormalige St-Rochuskerk met daarbinnen de fundamenten van een Romaanse Kapel van wel 1000 jaar oud
@@ -98,6 +116,8 @@ Dank voor uw aandacht.
 
 {{deel kerk-reijmerstok}}
 
+{{aankomst ca. 16u00}}
+
 <!-- Aankomst bij Gulpener Brouwerij: nog geen tekst -->
 
 {{deel gulpener-brouwerij}}
@@ -109,5 +129,7 @@ Dank voor uw aandacht.
 <!-- Aankomst bij Mogelijk DS Break te spotten: nog geen tekst -->
 
 {{deel heijenrath}}
+
+{{aankomst ca. 17u10}}
 
 <!-- Aankomst bij Restaurant Du Nord: nog geen tekst -->

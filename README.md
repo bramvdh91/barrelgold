@@ -48,6 +48,18 @@ The pins in the My Maps layer named in `stops_layer` (in `tour.json`) are your s
 - `{{deel id}}` inserts the heading and Maps button of the part that *starts* at that stop.
 - `{{kaart}}` inserts the overview map (see below). `{{overzicht}}` inserts a plain list of all parts. `{{mymaps}}` inserts a button to your My Maps overview (set `my_maps_url` in `tour.json`).
 - Text under a part is for the stop where that part ends: read it on arrival.
+- **Intro under the title.** Put a `::: inleiding` block directly under `{{deel id}}`. It appears between the part title and the Start button, so people read it before they set off. Several paragraphs are fine:
+
+  ```
+  {{deel stookkot}}
+
+  ::: inleiding
+  Een korte inleiding op deze etappe.
+  :::
+  ```
+
+  The block must come right after the marker, with nothing in between.
+- **Expected arrival time.** `{{aankomst ca. 12u15}}` shows "Verwachte aankomst **ca. 12u15**" wherever you put it. Put it at the top of the text for the stop where the part ends, because that is read on arrival. What follows the marker is shown as you type it, so write "ca.", a range or whatever you like. The label comes from the `arrival` key in the theme labels (override it with `"labels": {"arrival": "Aankomst"}` in `tour.json`).
 - Facts and tasks:
 
   ```

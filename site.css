@@ -107,3 +107,10 @@ p.klaar button {
   border: 1px solid var(--rule); border-radius: .4rem; padding: .55rem .9rem;
 }
 p.klaar button.on { color: var(--ink); border-color: var(--ink); }
+
+/* intro text under a part title, and the expected arrival time */
+.inleiding { margin: 0 0 1rem; }
+.inleiding p { margin: 0 0 .6rem; }
+.inleiding p:last-child { margin-bottom: 0; }
+p.aankomst { margin: 0 0 1rem; font-size: .95rem; color: var(--muted); }
+p.aankomst strong { color: var(--ink); font-variant-numeric: tabular-nums; }

@@ -108,3 +108,8 @@ p.klaar button.on { background: var(--gold); color: var(--bg); border-color: var
 /* image/gif cheer (tour.json "banner_image") */
 .toast.img { padding: .5rem; line-height: 0; }
 .toast.img img { display: block; width: min(70vw, 16rem); height: auto; border-radius: .3rem; }
+
+/* intro and expected arrival */
+.inleiding { color: var(--text); }
+p.aankomst { color: var(--grey); font-weight: 500; }
+p.aankomst strong { color: var(--gold); font-weight: 800; }

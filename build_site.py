@@ -21,19 +21,19 @@ LABELS = {
     "tufte": {"part": "Deel", "heading": "{part} {n}: {title}", "start": "Start navigatie →",
               "mark": "Markeer als gereden", "marked": "Gereden ✓ (tik om te wissen)",
               "next": "Ga verder bij deel {n}", "goto": "Ga naar dit deel →",
-              "hint": "Tik op een deel voor details. Grijs is al gereden.", "banner": ""},
+              "hint": "Tik op een deel voor details. Grijs is al gereden.", "banner": "", "arrival": "Verwachte aankomst"},
     "gta":   {"part": "Missie", "heading": "{part} {n}/{total}: {title}", "start": "Start missie →",
               "mark": "Missie geslaagd?", "marked": "Geslaagd ✓ (tik om te wissen)",
               "next": "Volgende missie: {n}", "goto": "Naar deze missie →",
-              "hint": "Tik op een missie voor details. Grijs = voltooid.", "banner": "Missie geslaagd"},
+              "hint": "Tik op een missie voor details. Grijs = voltooid.", "banner": "Missie geslaagd", "arrival": "Verwachte aankomst"},
     "barrel": {"part": "Etappe", "heading": "{part} {n}/{total}: {title}", "start": "Start etappe →",
                "mark": "Etappe gereden", "marked": "Gereden ✓ (tik om te wissen)",
                "next": "Volgende etappe: {n}", "goto": "Naar deze etappe →",
-               "hint": "Tik op een etappe voor details. Donkere segmenten zijn al gereden.", "banner": "Proost!"},
+               "hint": "Tik op een etappe voor details. Donkere segmenten zijn al gereden.", "banner": "Proost!", "arrival": "Verwachte aankomst"},
     "barrel-dark": {"part": "Etappe", "heading": "{part} {n}/{total}: {title}", "start": "Start etappe →",
                "mark": "Etappe gereden", "marked": "Gereden ✓ (tik om te wissen)",
                "next": "Volgende etappe: {n}", "goto": "Naar deze etappe →",
-               "hint": "Tik op een etappe voor details. Donkere segmenten zijn al gereden.", "banner": "Proost!"},
+               "hint": "Tik op een etappe voor details. Donkere segmenten zijn al gereden.", "banner": "Proost!", "arrival": "Verwachte aankomst"},
 }
 
 # Per theme: show the logo (tour.json "logo") above the page, and the browser-bar colour on phones.
@@ -463,12 +463,14 @@ def expand(md, parts, cfg, map_html="", L=None):
 
     def part(m):
         pid = m.group(1)
+        intro = (m.group(2) or "").strip()
         if pid not in parts:
             sys.exit(f"tour.md: onbekend deel {pid!r}. Beschikbaar: {', '.join(parts)}")
         used.add(pid)
         p = parts[pid]
         head = L["heading"].format(part=L["part"], n=p["n"], total=len(parts), title=p["title"])
         return (f"## {head} {{#deel-{pid}}}\n\n"
+                + (f"::: inleiding\n{intro}\n:::\n\n" if intro else "")
                 + button(p["url"], L["start"], f"{nl(p['km'])} km") + "\n\n"
                 + f'<p class="klaar"><button type="button" data-done="{pid}">{html.escape(L["mark"])}</button></p>\n')
 
@@ -482,7 +484,13 @@ def expand(md, parts, cfg, map_html="", L=None):
             return ""
         return button(cfg["my_maps_url"], "Bekijk de hele route op de kaart", "My Maps") + "\n"
 
-    md = re.sub(r"^\{\{deel\s+(\S+)\}\}\s*$", part, md, flags=re.M)
+    def arrival(m):
+        t = m.group(1).strip()
+        return f'<p class="aankomst">{html.escape(L.get("arrival", "Verwachte aankomst"))} <strong>{html.escape(t)}</strong></p>\n'
+
+    # {{deel id}}, optionally followed by an intro block ("::: inleiding" ... ":::") that is placed above the button
+    md = re.sub(r"^\{\{deel\s+(\S+)\}\}[ \t]*$(?:\s*\n:::+[ \t]*inleiding[ \t]*\n(.*?)\n:::+[ \t]*$)?", part, md, flags=re.M | re.S)
+    md = re.sub(r"^\{\{aankomst\s+(.+?)\}\}[ \t]*$", arrival, md, flags=re.M)
     md = re.sub(r"^\{\{overzicht\}\}\s*$", overview, md, flags=re.M)
     md = re.sub(r"^\{\{kaart\}\}\s*$", lambda m: map_html, md, flags=re.M)
     md = re.sub(r"^\{\{mymaps\}\}\s*$", mymaps, md, flags=re.M)

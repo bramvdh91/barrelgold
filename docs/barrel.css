@@ -126,3 +126,8 @@ p.klaar button.on { background: var(--black); color: var(--yellow); }
 /* image/gif cheer (tour.json "banner_image") */
 .toast.img { padding: .5rem; line-height: 0; }
 .toast.img img { display: block; width: min(70vw, 16rem); height: auto; border-radius: .3rem; }
+
+/* intro and expected arrival */
+.inleiding { font-size: 1.02rem; }
+p.aankomst { color: var(--ink); font-weight: 600; }
+p.aankomst strong { display: inline-block; margin-left: .2rem; padding: .05rem .6rem; border-radius: 999px; background: var(--black); color: var(--yellow); font-weight: 900; }
