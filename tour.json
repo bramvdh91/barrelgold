@@ -2,9 +2,9 @@
   "theme": "barrel",
   "kml": "2de_Barrel_Gold_Race.kml",
   "layers": [
-    "Route deel 1",
+    "Route van Abdij",
     "Route van Bottelarij",
-    "Route van Kasteelstraat 6",
+    "Route van Alden Biesen",
     "Route van Gulpener Brouwerij"
   ],
   "stops_layer": "Stops, taken",

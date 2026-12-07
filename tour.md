@@ -34,16 +34,18 @@ De verwachte aankomsttijd zet je waar je wilt (meestal bovenaan de tekst bij aan
 
 {{deel start-herkenrode}}
 
-Welkom in Hasselt, de hoofdstad van (Belgisch) Limburg. Die hoofdstad had eigenlijk Maastricht moeten zijn, maar daar heeft generaal Dibbets tijdens de Belgische Opstand een stokje voor gestoken. 
-
-::: opdracht
-**Opdracht.** Wat is er te koop bij het Stookkot?
+::: inleiding
+Welkom in Hasselt, stad van de smaak, en de hoofdstad van (Belgisch) Limburg. Die hoofdstad had eigenlijk Maastricht moeten zijn, maar daar heeft generaal Dibbets tijdens de Belgische Opstand een stokje voor gestoken. 
 :::
 
-{{deel stookkot}}
+::: opdracht
+**Opdracht.** Zoek op hoe de Jonge Hasseltse Jenever heet die door 't Stookkot verkocht wordt.
+:::
+
+{{deel stevoort}}
 
 ::: opdracht
-**Opdracht.** Je rijdt door het gehucht Tegelrij/Tichelrij. Wat betekent deze plaatsnaam?
+**Opdracht.** Je rijdt door het gehucht Tegelrij/Tichelrij. Maar wat betekende deze plaatsnaam eigenlijk? Zoek maar op, je hoeft hier niet te stoppen.
 :::
 
 {{deel tegelrij}}
@@ -53,49 +55,59 @@ Welkom in Hasselt, de hoofdstad van (Belgisch) Limburg. Die hoofdstad had eigenl
 :::
 
 {{deel kortenbos}}
+::: inleiding
+Van bij de Basiliek van Kortenbos rijden we nu naar de lunchlocatie.
+:::
 
 {{aankomst ca. 12u15}}
 
-::: weetje
-**Tip:** Bekijk tegenover de Bottelarij zeker even de voormalige St-Rochuskerk met daarbinnen de fundamenten van een Romaanse Kapel van wel 1000 jaar oud
-:::
-
-{{deel lunch-parkeren}}
+We parkeren tegenover de (nieuwe) kerk aan de Ulbeekstraat en wandelen vandaar naar het historische dorpsplein van Ulbeek.
 
 ::: opdracht
-**Opdracht.** Hoe is de holle weg waar we net door gereden zijn nog bekend, en naar welke historische slag verwijst deze bijnaam?
+**Opdracht.** Hoe heette de familie die hier tot 1936 een brouwerij uitbaatte?
 :::
 
 ::: weetje
-**Tip:** Bij helder weer is er een mooi uitzicht vanaf dit punt.
+**Tip.** Bekijk tegenover de Bottelarij zeker even de voormalige St-Rochuskerk met daarbinnen de fundamenten van een Romaanse Kapel van wel 1000 jaar oud
+:::
+
+{{deel ulbeek}}
+
+::: opdracht
+**Opdracht.** Hoe is de holle weg waar we net door gereden zijn nog bekend? Deze naam heeft te maken met de Slag bij Berlingen, waar Raes van Heers en zijn Luiksgezinde opstandelingen het aan de stok kregen met de Bourgondiërs.
+:::
+
+::: weetje
+**Tip:** Bij helder weer is er een mooi uitzicht vanaf dit punt, waar je zelfs de overgebleven terrils (steenbergen) van de Limburgse en Luikse steenkoolmijnen kan zien.
 :::
 
 {{deel oeterslovenstraat}}
 
-::: opdracht
-**Opdracht.** Maak een foto van je team bij de Zwevende Kapel - Parkeer de wagen aan de kapel van Helshoven (direct naast de route) en wandel naar "Helsh(ea)ven"
+::: inleiding
+Vanuit Oetersloven trekken we verder zuidwaarts.
 :::
 
-::: weetje
-**Tip:** Denk hier nog eens aan terug bij de volgende vraag: wat is er bijzonder aan het pad dat deze plek van oost naar west kruist?
+::: opdracht
+**Opdracht.** Maak een foto van je team bij de Zwevende Kapel - Parkeer de wagen aan de kapel van Helshoven (direct naast de route) en wandel de heuvel op naar "Helsh(ea)ven".
+**Vraag:** Wat vind je naast deze zwevende kapel?
 :::
 
 {{deel helshoven}}
 
-::: opdracht
-**Opdracht.** Je rijdt over de Heirbaan en passeert zo meteen de B&B "Romeinse Katzei". Kijk eens op de kaart naar het traject van deze weg. Wat zou dit voor een weg zijn?
+::: inleiding
+Na dit hemelse intermezzo rijden we verder richting Mettekoven.
 :::
 
-{{deel heirbaan}}
-
 ::: opdracht
-**Opdracht.** Hoeveel stroopfabrieken waren er op het grondgebied van Borgloon?
+**Opdracht.** Je rijdt over de Heirbaan en passeert zo meteen de B&B "Romeinse Katzei". Twee duidelijke verwijzingen naar de (vermoedelijke) oude Romeinse weg waar je hier over rijdt. Volg deze lijn maar eens van Tongeren in het oosten in westelijke richting. Bij welke stad kom je dan uit?
 :::
 
-{{deel loonse-stroop}}
+{{deel voort}}
+Er werden u gniffelwaardige plaatsnamen beloofd. Helaas hebben we Jeuk, Rukkelingen-Loon en Batsheers van de route moeten schrappen, maar houd u klaar voor de parel onder de Limburgse plaatsnamen.
+
 
 ::: opdracht
-**Opdracht.** Met welke klassieke wagen kun je hier rondritten door Haspengouw boeken?
+**Opdracht.** Aan de overkant van het Kasteel van Gors staat een Kerk, en net vóór de kerk een goed geventileerde stal/loods. Welk dier prijkt boven de poort van dit gebouw?
 :::
 
 {{deel kasteel-gors}}
@@ -124,11 +136,6 @@ Welkom in Hasselt, de hoofdstad van (Belgisch) Limburg. Die hoofdstad had eigenl
 
 <!-- Aankomst bij Schweiberg: nog geen tekst -->
 
-{{deel schweiberg}}
-
-<!-- Aankomst bij Mogelijk DS Break te spotten: nog geen tekst -->
-
-{{deel heijenrath}}
 
 {{aankomst ca. 17u10}}
 
