@@ -29,11 +29,11 @@ LABELS = {
     "barrel": {"part": "Etappe", "heading": "{part} {n}/{total}: {title}", "start": "Start etappe →",
                "mark": "Etappe gereden", "marked": "Gereden ✓ (tik om te wissen)",
                "next": "Volgende etappe: {n}", "goto": "Naar deze etappe →",
-               "hint": "Tik op een etappe voor details. Grijs is gereden.", "banner": "Proost!"},
+               "hint": "Tik op een etappe voor details. Donkere segmenten zijn al gereden.", "banner": "Proost!"},
     "barrel-dark": {"part": "Etappe", "heading": "{part} {n}/{total}: {title}", "start": "Start etappe →",
                "mark": "Etappe gereden", "marked": "Gereden ✓ (tik om te wissen)",
                "next": "Volgende etappe: {n}", "goto": "Naar deze etappe →",
-               "hint": "Tik op een etappe voor details. Grijs is gereden.", "banner": "Proost!"},
+               "hint": "Tik op een etappe voor details. Donkere segmenten zijn al gereden.", "banner": "Proost!"},
 }
 
 # Per theme: show the logo (tour.json "logo") above the page, and the browser-bar colour on phones.
