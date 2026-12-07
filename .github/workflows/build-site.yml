@@ -1,5 +1,6 @@
-# Rebuilds docs/ with build_site.py whenever the page's sources change on main,
-# and commits the result so GitHub Pages serves the new version.
+# Rebuilds the site with build_site.py whenever the page's sources change on main,
+# and deploys it straight to GitHub Pages. Nothing is committed, so this works with
+# branch protection on main. Needs Settings -> Pages -> Source: "GitHub Actions".
 name: Build site
 
 on:
@@ -17,10 +18,12 @@ on:
   workflow_dispatch:        # "Run workflow" button on the Actions tab
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: build-site
+  group: pages
   cancel-in-progress: false
 
 jobs:
@@ -38,15 +41,18 @@ jobs:
       - name: Build
         run: python3 build_site.py
 
-      - name: Commit docs/ if it changed
-        run: |
-          git add docs
-          if git diff --cached --quiet; then
-            echo "docs/ is already up to date"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Rebuild site from ${GITHUB_SHA::7}"
-          git pull --rebase origin main
-          git push
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
