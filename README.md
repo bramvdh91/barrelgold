@@ -162,3 +162,21 @@ Note that a public repo also exposes `tour.md` and the KML to anyone who looks.
 1. Open every button on a phone, in the Maps app. Check that it follows your road. Add stops where it does not.
 2. Open the page once on wifi, and keep a screenshot of each part as a fallback. Dead spots exist in the hills.
 3. Check parking at each stop.
+
+## Answer boxes and the crypto grid
+
+Put the answer under a question in `tour.md`, on its own line inside the `::: opdracht` block:
+
+```
+::: opdracht
+**Opdracht.** Welke paus verleende deze kerk de status van Basiliek?
+
+{{antwoord Pius XI}}
+:::
+```
+
+Each `{{antwoord ...}}` becomes an answer box ("Antwoord vraag 3 (6 letters)") with letter cells. Questions are numbered in the order the boxes appear. `{{crypto}}` places the final grid: one row per answer, shifted so that one letter of each answer lands in a single highlighted column. Read from top to bottom, that column spells `"kolomwoord"` in `tour.json`. The build reorders the rows and picks the letters so that the grid is as narrow as possible.
+
+- Answers are normalized: capitals only, accents, spaces and signs dropped (`Pius XI` → `PIUSXI`).
+- The answers never reach the page: only their lengths and which letter goes into the column. Participants' input stays in their phone's localStorage. Don't put real answers in an HTML comment in `tour.md`, because pandoc copies comments into the page.
+- The kolomwoord needs as many letters as there are answers, and each letter must come from a different answer. To try words: `python3 build_site.py --kolomwoord GOLDBARRELS KAPELLETJES`.

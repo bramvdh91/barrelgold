@@ -9,10 +9,15 @@ Stops are the pins of one My Maps layer ("stops_layer" in tour.json) that lie on
 explicit "stops" list. Parts are the stretches between consecutive stops. Each part becomes a Maps link
 with at most `via_per_part` waypoints. In tour.md, {{deel <id>}} inserts a part's heading and
 button, {{overzicht}} a list of all parts, {{kaart}} the overview map, and {{mymaps}} a button to your My Maps overview.
+{{antwoord <answer>}} inside an opdracht gives participants an answer box, and {{crypto}} the final grid (see crypto.py).
+
+    python3 build_site.py --kolomwoord GOLDBARRELS KAPELLETJES   # which column words fit your answers?
 """
 import argparse, html, json, math, re, shutil, subprocess, sys, tempfile, unicodedata, urllib.parse
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+import crypto
 
 NS = {"k": "http://www.opengis.net/kml/2.2"}
 
@@ -507,7 +512,16 @@ def main():
     ap.add_argument("--out", default="docs")      # GitHub Pages can serve the /docs folder
     ap.add_argument("--theme", help="tufte (standaard), gta, barrel of barrel-dark; overschrijft 'theme' in tour.json")
     ap.add_argument("--draft", action="store_true", help="schrijf tour-draft.md uit de pinbeschrijvingen")
+    ap.add_argument("--kolomwoord", nargs="+", metavar="WOORD",
+                    help="kijk of deze woorden als kolomwoord van de crypto passen, en stop")
     a = ap.parse_args()
+
+    if a.kolomwoord:
+        answers = crypto.collect(Path(a.text).read_text(encoding="utf-8"))
+        if not answers:
+            sys.exit("tour.md bevat nog geen {{antwoord ...}}")
+        print(f"{len(answers)} antwoorden: {', '.join(answers)}")
+        return crypto.check_words(answers, a.kolomwoord)
 
     base = Path(a.config).parent
     cfg = json.loads(Path(a.config).read_text(encoding="utf-8"))
@@ -542,7 +556,8 @@ def main():
             list(L["images"].values()) if isinstance(L.get("images"), dict) else list(L.get("images") or [])):
         if not (base / img).exists():
             print(f"   ! afbeelding {img!r} bestaat niet naast tour.json")
-    text = expand(Path(a.text).read_text(encoding="utf-8"), parts, cfg, render_map(parts, stops, pts, bg, L), L)
+    text = crypto.expand(Path(a.text).read_text(encoding="utf-8"), cfg, L)
+    text = expand(text, parts, cfg, render_map(parts, stops, pts, bg, L), L)
     css_files = ["site.css"] + ([] if theme == "tufte" else [f"{theme}.css"])
     out = Path(a.out)
     out.mkdir(exist_ok=True)

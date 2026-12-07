@@ -114,3 +114,34 @@ p.klaar button.on { color: var(--ink); border-color: var(--ink); }
 .inleiding p:last-child { margin-bottom: 0; }
 p.aankomst { margin: 0 0 1rem; font-size: .95rem; color: var(--muted); }
 p.aankomst strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* ---- answer boxes and the crypto grid (crypto.py) ---- */
+.antwoord { margin: .9rem 0 0; }
+.antwoord label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .3rem; }
+.antwoord label .len { font-weight: 400; color: var(--muted); }
+.antwoord input {
+  box-sizing: border-box; width: 100%; padding: .6rem .7rem; font: inherit; font-size: 1.1rem;
+  text-transform: uppercase; letter-spacing: .08em; color: var(--ink); background: var(--paper);
+  border: 1.5px solid var(--ink); border-radius: .4rem;
+}
+.antwoord .vakjes, .crypto .vs { display: flex; flex-wrap: nowrap; gap: 2px; }
+.antwoord .vakjes { margin-top: .5rem; flex-wrap: wrap; cursor: text; }
+.antwoord p.telt { margin: .35rem 0 0; min-height: 1.2em; font-size: .85rem; color: var(--muted); }
+.antwoord p.telt.fout { color: var(--accent); font-weight: 600; }
+.v {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  width: var(--c, 1.7rem); height: var(--c, 1.7rem); flex: none;
+  border: 1px solid var(--ink); border-radius: 3px; background: var(--paper); color: var(--ink);
+  font-weight: 600; font-size: calc(var(--c, 1.7rem) * .6); line-height: 1; text-transform: uppercase;
+}
+.v.sleutel { background: var(--ink); color: var(--paper); }
+.v.leeg { visibility: hidden; }
+.crypto {
+  --c: clamp(.95rem, calc((min(100vw, 36rem) - 7rem) / var(--w)), 1.7rem);   /* 7rem: page padding, row number, gaps */
+  margin: 1rem 0 1.5rem; overflow-x: auto; padding-bottom: .3rem;
+}
+.crypto a.rij { display: flex; align-items: center; gap: .4rem; margin-bottom: 2px; text-decoration: none; color: var(--ink); }
+.crypto .nr { width: 1.6rem; flex: none; text-align: right; font-size: .8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.crypto p.oplossing { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin: 1rem 0 0; }
+.crypto p.oplossing .lbl { font-weight: 600; font-size: .9rem; margin-right: .3rem; }
+.crypto p.crypto-leeg { color: var(--muted); font-size: .9rem; margin: .8rem 0 0; }

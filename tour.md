@@ -25,6 +25,12 @@ Per etappe kun je direct onder {{deel ...}} een korte inleiding zetten. Die komt
   Je tekst hier. Meerdere alinea's mogen.
   :::
 
+Onder een opdracht zet je het antwoord, voor het invulvak en de crypto (het antwoord zelf komt niet op de pagina):
+
+  {{antwoord Het juiste antwoord}}
+
+Het raster komt waar {{crypto}} staat. Het kolomwoord staat in tour.json.
+
 De verwachte aankomsttijd zet je waar je wilt (meestal bovenaan de tekst bij aankomst):
 
   {{aankomst ca. 12u15}}
@@ -40,18 +46,21 @@ Welkom in Hasselt, stad van de smaak, en de hoofdstad van (Belgisch) Limburg. Di
 
 ::: opdracht
 **Opdracht.** Zoek op hoe de Jonge Hasseltse Jenever heet die door 't Stookkot verkocht wordt.
+{{antwoord Jonge Bink}}
 :::
 
 {{deel stevoort}}
 
 ::: opdracht
 **Opdracht.** Je rijdt door het gehucht Tegelrij/Tichelrij. Maar wat betekende deze plaatsnaam eigenlijk? Zoek maar op, je hoeft hier niet te stoppen.
+{{antwoord Steenbakkerij}}
 :::
 
 {{deel tegelrij}}
 
 ::: opdracht
 **Opdracht.** Welke paus verleende deze kerk de status van Basiliek?
+{{antwoord Pius XI}}
 :::
 
 {{deel kortenbos}}
@@ -65,6 +74,7 @@ We parkeren tegenover de (nieuwe) kerk aan de Ulbeekstraat en wandelen vandaar n
 
 ::: opdracht
 **Opdracht.** Hoe heette de familie die hier tot 1936 een brouwerij uitbaatte?
+{{antwoord Hayen}}
 :::
 
 ::: weetje
@@ -75,6 +85,7 @@ We parkeren tegenover de (nieuwe) kerk aan de Ulbeekstraat en wandelen vandaar n
 
 ::: opdracht
 **Opdracht.** Hoe is de holle weg waar we net door gereden zijn nog bekend? Deze naam heeft te maken met de Slag bij Berlingen, waar Raes van Heers en zijn Luiksgezinde opstandelingen het aan de stok kregen met de Bourgondiërs.
+{{antwoord Moordkuil}}
 :::
 
 ::: weetje
@@ -90,6 +101,7 @@ Vanuit Oetersloven trekken we verder zuidwaarts.
 ::: opdracht
 **Opdracht.** Maak een foto van je team bij de Zwevende Kapel - Parkeer de wagen aan de kapel van Helshoven (direct naast de route) en wandel de heuvel op naar "Helsh(ea)ven".
 **Vraag:** Wat vind je naast deze zwevende kapel?
+{{antwoord Galg}}
 :::
 
 {{deel helshoven}}
@@ -100,6 +112,7 @@ Na dit hemelse intermezzo rijden we verder richting Mettekoven.
 
 ::: opdracht
 **Opdracht.** Je rijdt over de Heirbaan en passeert zo meteen de B&B "Romeinse Katzei". Twee duidelijke verwijzingen naar de (vermoedelijke) oude Romeinse weg waar je hier over rijdt. Volg deze lijn maar eens van Tongeren in het oosten in westelijke richting. Bij welke stad kom je dan uit?
+{{antwoord Tienen}}
 :::
 
 {{deel voort}}
@@ -110,6 +123,7 @@ Er werden u gniffelwaardige plaatsnamen beloofd. Helaas hebben we Jeuk, Rukkelin
 
 ::: opdracht
 **Opdracht.** Aan de overkant van het Kasteel van Gors staat een Kerk, en net vóór de kerk een goed geventileerde stal/loods. Welk dier prijkt boven de poort van dit gebouw?
+{{antwoord Paard}}
 :::
 
 {{deel kasteel-gors}}
@@ -118,18 +132,21 @@ Even tijd om de benen te strekken, en de pracht van het Kasteeldomein Alden Bies
 
 ::: opdracht
 **Opdracht:** Hoe heette de laatste bewoner van het kasteel? Zoek het niet te ver.
+{{antwoord Roelants Du Vivier}}
 :::
 
 {{deel alden-biesen}}
 
 ::: opdracht
 **Opdracht.** Welke voertuigen reden hier vroeger nog over het plein? Boven de Dental Clinic zien jullie een hint, en een paar huizen naar links een nog grotere hint.
+{{antwoord Tram}}
 :::
 
 {{deel emmaplein}}
 
 ::: opdracht
 **Opdracht.** Wie ontwierp deze kerk? Van zijn hand is ook de watertoren van Schimmert, een echte Reusch!
+{{antwoord Wielders}}
 :::
 
 {{deel kerk-reijmerstok}}
@@ -137,6 +154,12 @@ Even tijd om de benen te strekken, en de pracht van het Kasteeldomein Alden Bies
 {{aankomst ca. 16u00}}
 
 Genoeg gereden en vragen opgelost. Nu tijd voor ontspanning! 
+
+### De Barrel Gold Crypto
+
+Alle antwoorden van vandaag staan hieronder in het raster. Lees de gemarkeerde kolom van boven naar onder: dat is de oplossing.
+
+{{crypto}}
 
 {{deel gulpener-brouwerij}}
 
