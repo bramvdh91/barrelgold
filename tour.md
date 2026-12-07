@@ -103,7 +103,9 @@ Na dit hemelse intermezzo rijden we verder richting Mettekoven.
 :::
 
 {{deel voort}}
+::: inleiding
 Er werden u gniffelwaardige plaatsnamen beloofd. Helaas hebben we Jeuk, Rukkelingen-Loon en Batsheers van de route moeten schrappen, maar houd u klaar voor de parel onder de Limburgse plaatsnamen.
+:::
 
 
 ::: opdracht
@@ -112,31 +114,32 @@ Er werden u gniffelwaardige plaatsnamen beloofd. Helaas hebben we Jeuk, Rukkelin
 
 {{deel kasteel-gors}}
 
-<!-- Aankomst bij Alden Biesen: nog geen tekst -->
+Even tijd om de benen te strekken, en de pracht van het Kasteeldomein Alden Biesen in je op te nemen. Deze landcommanderij behoorde toe aan de Duitse Orde, een kruisridderorde.
+
+::: opdracht
+**Opdracht:** Hoe heette de laatste bewoner van het kasteel? Zoek het niet te ver.
+:::
 
 {{deel alden-biesen}}
 
 ::: opdracht
-**Opdracht.** Welke voertuigen reden hier vroeger nog over het plein?
+**Opdracht.** Welke voertuigen reden hier vroeger nog over het plein? Boven de Dental Clinic zien jullie een hint, en een paar huizen naar links een nog grotere hint.
 :::
 
 {{deel emmaplein}}
 
 ::: opdracht
-**Opdracht.** Wie ontwierp deze kerk?
+**Opdracht.** Wie ontwierp deze kerk? Van zijn hand is ook de watertoren van Schimmert, een echte Reusch!
 :::
 
 {{deel kerk-reijmerstok}}
 
 {{aankomst ca. 16u00}}
 
-<!-- Aankomst bij Gulpener Brouwerij: nog geen tekst -->
+Genoeg gereden en vragen opgelost. Nu tijd voor ontspanning! 
 
 {{deel gulpener-brouwerij}}
 
-<!-- Aankomst bij Schweiberg: nog geen tekst -->
+{{aankomst ca. 17u15}}
 
-
-{{aankomst ca. 17u10}}
-
-<!-- Aankomst bij Restaurant Du Nord: nog geen tekst -->
+Proficiat! Je bent aan het einde van de Barrel Gold Race geraakt. Laat het smaken bij Restaurant Du Nord!
