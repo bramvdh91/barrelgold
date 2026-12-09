@@ -27,5 +27,20 @@
   "background": "background.json",
   "logo": "images/barrel-logo.png",
   "logo_alt": "2de Barrel Gold Race, Internationale",
-  "banner_image": "images/lets-go-okay-lets-go.gif"
+  "banner_image": "images/lets-go-okay-lets-go.gif",
+  "banner_images": {
+    "start-herkenrode": "images/borat-very-nice.gif",
+    "stevoort": "images/mug-drinkers.gif",
+    "tegelrij": "images/coffee-and-cherry-pie.jpg",
+    "kortenbos": "images/citroen-2cv.gif",
+    "ulbeek": "images/oya-lele.png",
+    "oeterslovenstraat": "images/thumbs-up.png",
+    "helshoven": "images/red-face.gif",
+    "voort": "images/painting-side-eye.jpg",
+    "kasteel-gors": "images/bearded-nod.gif",
+    "alden-biesen": "images/nicolas-cage-hair.gif",
+    "emmaplein": "images/sandwich-bite.jpg",
+    "kerk-reijmerstok": "images/tsjakka.png",
+    "gulpener-brouwerij": "images/bram-convertible.gif"
+  }
 }
