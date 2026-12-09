@@ -2,17 +2,57 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="nl" xml:lang="nl">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>2de Barrel Gold Race</title>
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    span.underline{text-decoration: underline;}
-    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    ul.task-list{list-style: none;}
-  </style>
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="site.css" />
   <link rel="stylesheet" href="barrel.css" />
   <meta name="theme-color" content="#f5c443">
@@ -22,13 +62,25 @@
 <div class="hero"><img class="logo" src="images/barrel-logo.png" alt="2de Barrel Gold Race, Internationale"></div>
 <header id="title-block-header">
 <h1 class="title">2de Barrel Gold Race</h1>
-<p class="subtitle">Echte barrels staan niet in de garage - Mees van de Gevel</p>
+<p class="subtitle">Echte barrels staan niet in de garage - Mees van de
+Gevel</p>
 </header>
-<p>Welkom, lieve vrienden! In mijn inspanningen om bomen te sparen door geen roadbooks af te drukken, heb ik deze pagina ontwikkeld met de hulp van Claude. En vermoedelijk een veelvoud van de milieu-impact van roadbooks gerealiseerd. Sorry daarvoor.</p>
-<p>Bij dezen alvast een oprechte dankjewel aan Bas (de échte) voor het ontwerpen van de stickers/logo’s voor deze editie en voor zijn kritische blik op de vormgeving van deze navigatiepagina.</p>
-<p><strong>Hoe werkt het nu?</strong> De route is opgesplitst in verschillende etappes. Iedere etappe heeft een knop (<strong>start etappe</strong>) die je naar Google Maps leidt voor de route. Aan het eind van iedere etappe kom je terug naar deze pagina voor een vraag, opdracht en/of tip.</p>
-<p>Je hoeft niet telkens te stoppen: het kan ook zijn dat je het antwoord gewoon even moet googelen (of aan chat vragen).</p>
-<p>Voor nu een behouden rit, doe rustig, niet drinken en rijden en geen Belgen aaien zonder expliciete toestemming. Dank voor uw aandacht.</p>
+<p>Welkom, lieve vrienden! In mijn inspanningen om bomen te sparen door
+geen roadbooks af te drukken, heb ik deze pagina ontwikkeld met de hulp
+van Claude. En vermoedelijk een veelvoud van de milieu-impact van
+roadbooks gerealiseerd. Sorry daarvoor.</p>
+<p>Bij dezen alvast een oprechte dankjewel aan Bas (de échte) voor het
+ontwerpen van de stickers/logo’s voor deze editie en voor zijn kritische
+blik op de vormgeving van deze navigatiepagina.</p>
+<p><strong>Hoe werkt het nu?</strong> De route is opgesplitst in
+verschillende etappes. Iedere etappe heeft een knop (<strong>start
+etappe</strong>) die je naar Google Maps leidt voor de route. Aan het
+eind van iedere etappe kom je terug naar deze pagina voor een vraag,
+opdracht en/of tip.</p>
+<p>Je hoeft niet telkens te stoppen: het kan ook zijn dat je het
+antwoord gewoon even moet googelen (of aan chat vragen).</p>
+<p>Voor nu een behouden rit, doe rustig, niet drinken en rijden en geen
+Belgen aaien zonder expliciete toestemming. Dank voor uw aandacht.</p>
 <!--
 Per etappe kun je direct onder {{deel ...}} een korte inleiding zetten. Die komt onder de titel en boven de knop:
 
@@ -113,7 +165,7 @@ Achtergrond: © OpenStreetMap-bijdragers
 <a href="#deel-start-herkenrode">Volgende etappe: 1<span>↓</span></a>
 </p>
 <script>(function(){
-var KEY='tour-klaar',parts=[{"id": "start-herkenrode", "n": 1, "title": "Start: Herkenrode → Stevoort", "km": "6,9"}, {"id": "stevoort", "n": 2, "title": "Stevoort → Tegelrij", "km": "5,7"}, {"id": "tegelrij", "n": 3, "title": "Tegelrij → Kortenbos", "km": "6,4"}, {"id": "kortenbos", "n": 4, "title": "Kortenbos → Ulbeek", "km": "7,6"}, {"id": "ulbeek", "n": 5, "title": "Ulbeek → Oeterslovenstraat", "km": "4,4"}, {"id": "oeterslovenstraat", "n": 6, "title": "Oeterslovenstraat → Helshoven", "km": "5,6"}, {"id": "helshoven", "n": 7, "title": "Helshoven → Voort", "km": "6,0"}, {"id": "voort", "n": 8, "title": "Voort → Kasteel Gors", "km": "9,3"}, {"id": "kasteel-gors", "n": 9, "title": "Kasteel Gors → Alden Biesen", "km": "10,8"}, {"id": "alden-biesen", "n": 10, "title": "Alden Biesen → Emmaplein", "km": "14,1"}, {"id": "emmaplein", "n": 11, "title": "Emmaplein → Kerk Reijmerstok", "km": "17,7"}, {"id": "kerk-reijmerstok", "n": 12, "title": "Kerk Reijmerstok → Gulpener Brouwerij", "km": "4,4"}, {"id": "gulpener-brouwerij", "n": 13, "title": "Gulpener Brouwerij → Restaurant Du Nord", "km": "16,3"}],L={"part": "Etappe", "heading": "{part} {n}/{total}: {title}", "start": "Start etappe →", "mark": "Etappe gereden", "marked": "Gereden ✓ (tik om te wissen)", "next": "Volgende etappe: {n}", "goto": "Naar deze etappe →", "hint": "Tik op een etappe voor details. Donkere segmenten zijn al gereden.", "banner": "Proost!", "arrival": "Verwachte aankomst", "image": "images/lets-go-okay-lets-go.gif"};
+var KEY='tour-klaar',parts=[{"id": "start-herkenrode", "n": 1, "title": "Start: Herkenrode → Stevoort", "km": "6,9"}, {"id": "stevoort", "n": 2, "title": "Stevoort → Tegelrij", "km": "5,7"}, {"id": "tegelrij", "n": 3, "title": "Tegelrij → Kortenbos", "km": "6,4"}, {"id": "kortenbos", "n": 4, "title": "Kortenbos → Ulbeek", "km": "7,6"}, {"id": "ulbeek", "n": 5, "title": "Ulbeek → Oeterslovenstraat", "km": "4,4"}, {"id": "oeterslovenstraat", "n": 6, "title": "Oeterslovenstraat → Helshoven", "km": "5,6"}, {"id": "helshoven", "n": 7, "title": "Helshoven → Voort", "km": "6,0"}, {"id": "voort", "n": 8, "title": "Voort → Kasteel Gors", "km": "9,3"}, {"id": "kasteel-gors", "n": 9, "title": "Kasteel Gors → Alden Biesen", "km": "10,8"}, {"id": "alden-biesen", "n": 10, "title": "Alden Biesen → Emmaplein", "km": "14,1"}, {"id": "emmaplein", "n": 11, "title": "Emmaplein → Kerk Reijmerstok", "km": "17,7"}, {"id": "kerk-reijmerstok", "n": 12, "title": "Kerk Reijmerstok → Gulpener Brouwerij", "km": "4,4"}, {"id": "gulpener-brouwerij", "n": 13, "title": "Gulpener Brouwerij → Restaurant Du Nord", "km": "16,3"}],L={"part": "Etappe", "heading": "{part} {n}/{total}: {title}", "start": "Start etappe →", "mark": "Etappe gereden", "marked": "Gereden ✓ (tik om te wissen)", "next": "Volgende etappe: {n}", "goto": "Naar deze etappe →", "hint": "Tik op een etappe voor details. Donkere segmenten zijn al gereden.", "banner": "Proost!", "arrival": "Verwachte aankomst", "image": "images/lets-go-okay-lets-go.gif", "images": {"start-herkenrode": "images/borat-very-nice.gif", "stevoort": "images/mug-drinkers.gif", "tegelrij": "images/coffee-and-cherry-pie.jpg", "kortenbos": "images/lets-go-okay-lets-go.gif", "ulbeek": "images/oya-lele.png", "oeterslovenstraat": "images/thumbs-up.png", "helshoven": "images/red-face.gif", "voort": "images/painting-side-eye.jpg", "kasteel-gors": "images/bearded-nod.gif", "alden-biesen": "images/nicolas-cage-hair.gif", "emmaplein": "images/sandwich-bite.jpg", "kerk-reijmerstok": "images/tsjakka.png", "gulpener-brouwerij": "images/bram-convertible.gif"}};
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
 function each(sel,f){Array.prototype.forEach.call(document.querySelectorAll(sel),f)}
@@ -157,12 +209,17 @@ if(i>=0)d.splice(i,1);else{d.push(id);if(L.banner||imgFor(id))toast(L.banner,id)
 render();
 });
 })();</script>
-<h2 id="deel-start-herkenrode">Etappe 1/13: Start: Herkenrode → Stevoort</h2>
+<h2 id="deel-start-herkenrode">Etappe 1/13: Start: Herkenrode →
+Stevoort</h2>
 <div class="inleiding">
-<p>Welkom in Hasselt, stad van de smaak, en de hoofdstad van (Belgisch) Limburg. Die hoofdstad had eigenlijk Maastricht moeten zijn, maar daar heeft generaal Dibbets tijdens de Belgische Opstand een stokje voor gestoken.</p>
+<p>Welkom in Hasselt, stad van de smaak, en de hoofdstad van (Belgisch)
+Limburg. Die hoofdstad had eigenlijk Maastricht moeten zijn, maar daar
+heeft generaal Dibbets tijdens de Belgische Opstand een stokje voor
+gestoken.</p>
 </div>
 <p class="nav">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.910680,5.244750&amp;travelmode=driving&amp;origin=50.953740,5.281200&amp;waypoints=50.943020,5.285980%7C50.930920,5.279870%7C50.922990,5.251210" target="_blank" rel="noopener">Start etappe →<span>6,9 km</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.910680,5.244750&amp;travelmode=driving&amp;origin=50.953740,5.281200&amp;waypoints=50.943020,5.285980%7C50.930920,5.279870%7C50.922990,5.251210" target="_blank" rel="noopener">Start
+etappe →<span>6,9 km</span></a>
 </p>
 <p class="klaar">
 <button type="button" data-done="start-herkenrode">
@@ -170,14 +227,16 @@ Etappe gereden
 </button>
 </p>
 <div class="opdracht">
-<p><strong>Opdracht.</strong> Zoek op hoe de Jonge Hasseltse Jenever heet die door ’t Stookkot verkocht wordt.</p>
+<p><strong>Opdracht.</strong> Zoek op hoe de Jonge Hasseltse Jenever
+heet die door ’t Stookkot verkocht wordt.</p>
 <div id="vraag-1" class="antwoord" data-q="1" data-len="9" data-key="1">
 
 </div>
 </div>
 <h2 id="deel-stevoort">Etappe 2/13: Stevoort → Tegelrij</h2>
 <p class="nav">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.879000,5.201580&amp;travelmode=driving&amp;origin=50.910680,5.244750&amp;waypoints=50.900690,5.224310%7C50.889350,5.219720%7C50.886550,5.200910" target="_blank" rel="noopener">Start etappe →<span>5,7 km</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.879000,5.201580&amp;travelmode=driving&amp;origin=50.910680,5.244750&amp;waypoints=50.900690,5.224310%7C50.889350,5.219720%7C50.886550,5.200910" target="_blank" rel="noopener">Start
+etappe →<span>5,7 km</span></a>
 </p>
 <p class="klaar">
 <button type="button" data-done="stevoort">
@@ -185,14 +244,18 @@ Etappe gereden
 </button>
 </p>
 <div class="opdracht">
-<p><strong>Opdracht.</strong> Je rijdt door het gehucht Tegelrij/Tichelrij. Maar wat betekende deze plaatsnaam eigenlijk? Zoek maar op, je hoeft hier niet te stoppen.</p>
-<div id="vraag-2" class="antwoord" data-q="2" data-len="13" data-key="5">
+<p><strong>Opdracht.</strong> Je rijdt door het gehucht
+Tegelrij/Tichelrij. Maar wat betekende deze plaatsnaam eigenlijk? Zoek
+maar op, je hoeft hier niet te stoppen.</p>
+<div id="vraag-2" class="antwoord" data-q="2" data-len="13"
+data-key="5">
 
 </div>
 </div>
 <h2 id="deel-tegelrij">Etappe 3/13: Tegelrij → Kortenbos</h2>
 <p class="nav">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.857310,5.239060&amp;travelmode=driving&amp;origin=50.879000,5.201580&amp;waypoints=50.861000,5.191540%7C50.859370,5.202240%7C50.865910,5.222120" target="_blank" rel="noopener">Start etappe →<span>6,4 km</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.857310,5.239060&amp;travelmode=driving&amp;origin=50.879000,5.201580&amp;waypoints=50.861000,5.191540%7C50.859370,5.202240%7C50.865910,5.222120" target="_blank" rel="noopener">Start
+etappe →<span>6,4 km</span></a>
 </p>
 <p class="klaar">
 <button type="button" data-done="tegelrij">
@@ -200,17 +263,20 @@ Etappe gereden
 </button>
 </p>
 <div class="opdracht">
-<p><strong>Opdracht.</strong> Welke paus verleende deze kerk de status van Basiliek?</p>
+<p><strong>Opdracht.</strong> Welke paus verleende deze kerk de status
+van Basiliek?</p>
 <div id="vraag-3" class="antwoord" data-q="3" data-len="6" data-key="2">
 
 </div>
 </div>
 <h2 id="deel-kortenbos">Etappe 4/13: Kortenbos → Ulbeek</h2>
 <div class="inleiding">
-<p>Van bij de Basiliek van Kortenbos rijden we nu naar de lunchlocatie.</p>
+<p>Van bij de Basiliek van Kortenbos rijden we nu naar de
+lunchlocatie.</p>
 </div>
 <p class="nav">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.842270,5.305960&amp;travelmode=driving&amp;origin=50.857310,5.239060&amp;waypoints=50.853340,5.246210%7C50.856740,5.263730%7C50.835070,5.283320" target="_blank" rel="noopener">Start etappe →<span>7,6 km</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.842270,5.305960&amp;travelmode=driving&amp;origin=50.857310,5.239060&amp;waypoints=50.853340,5.246210%7C50.856740,5.263730%7C50.835070,5.283320" target="_blank" rel="noopener">Start
+etappe →<span>7,6 km</span></a>
 </p>
 <p class="klaar">
 <button type="button" data-done="kortenbos">
@@ -220,19 +286,24 @@ Etappe gereden
 <p class="aankomst">
 Verwachte aankomst <strong>ca. 12u15</strong>
 </p>
-<p>We parkeren tegenover de (nieuwe) kerk aan de Ulbeekstraat en wandelen vandaar naar het historische dorpsplein van Ulbeek.</p>
+<p>We parkeren tegenover de (nieuwe) kerk aan de Ulbeekstraat en
+wandelen vandaar naar het historische dorpsplein van Ulbeek.</p>
 <div class="opdracht">
-<p><strong>Opdracht.</strong> Hoe heette de familie die hier tot 1936 een brouwerij uitbaatte?</p>
+<p><strong>Opdracht.</strong> Hoe heette de familie die hier tot 1936
+een brouwerij uitbaatte?</p>
 <div id="vraag-4" class="antwoord" data-q="4" data-len="5" data-key="3">
 
 </div>
 </div>
 <div class="weetje">
-<p><strong>Tip.</strong> Bekijk tegenover de Bottelarij zeker even de voormalige St-Rochuskerk met daarbinnen de fundamenten van een Romaanse Kapel van wel 1000 jaar oud</p>
+<p><strong>Tip.</strong> Bekijk tegenover de Bottelarij zeker even de
+voormalige St-Rochuskerk met daarbinnen de fundamenten van een Romaanse
+Kapel van wel 1000 jaar oud</p>
 </div>
 <h2 id="deel-ulbeek">Etappe 5/13: Ulbeek → Oeterslovenstraat</h2>
 <p class="nav">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.829070,5.305530&amp;travelmode=driving&amp;origin=50.842270,5.305960&amp;waypoints=50.846680,5.319490%7C50.842130,5.328210%7C50.835160,5.322100" target="_blank" rel="noopener">Start etappe →<span>4,4 km</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.829070,5.305530&amp;travelmode=driving&amp;origin=50.842270,5.305960&amp;waypoints=50.846680,5.319490%7C50.842130,5.328210%7C50.835160,5.322100" target="_blank" rel="noopener">Start
+etappe →<span>4,4 km</span></a>
 </p>
 <p class="klaar">
 <button type="button" data-done="ulbeek">
@@ -240,20 +311,27 @@ Etappe gereden
 </button>
 </p>
 <div class="opdracht">
-<p><strong>Opdracht.</strong> Hoe is de holle weg waar we net door gereden zijn nog bekend? Deze naam heeft te maken met de Slag bij Berlingen, waar Raes van Heers en zijn Luiksgezinde opstandelingen het aan de stok kregen met de Bourgondiërs.</p>
+<p><strong>Opdracht.</strong> Hoe is de holle weg waar we net door
+gereden zijn nog bekend? Deze naam heeft te maken met de Slag bij
+Berlingen, waar Raes van Heers en zijn Luiksgezinde opstandelingen het
+aan de stok kregen met de Bourgondiërs.</p>
 <div id="vraag-5" class="antwoord" data-q="5" data-len="9" data-key="2">
 
 </div>
 </div>
 <div class="weetje">
-<p><strong>Tip:</strong> Bij helder weer is er een mooi uitzicht vanaf dit punt, waar je zelfs de overgebleven terrils (steenbergen) van de Limburgse en Luikse steenkoolmijnen kan zien.</p>
+<p><strong>Tip:</strong> Bij helder weer is er een mooi uitzicht vanaf
+dit punt, waar je zelfs de overgebleven terrils (steenbergen) van de
+Limburgse en Luikse steenkoolmijnen kan zien.</p>
 </div>
-<h2 id="deel-oeterslovenstraat">Etappe 6/13: Oeterslovenstraat → Helshoven</h2>
+<h2 id="deel-oeterslovenstraat">Etappe 6/13: Oeterslovenstraat →
+Helshoven</h2>
 <div class="inleiding">
 <p>Vanuit Oetersloven trekken we verder zuidwaarts.</p>
 </div>
 <p class="nav">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.791750,5.275290&amp;travelmode=driving&amp;origin=50.829070,5.305530&amp;waypoints=50.824820,5.287650%7C50.812880,5.293740%7C50.798960,5.279390" target="_blank" rel="noopener">Start etappe →<span>5,6 km</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.791750,5.275290&amp;travelmode=driving&amp;origin=50.829070,5.305530&amp;waypoints=50.824820,5.287650%7C50.812880,5.293740%7C50.798960,5.279390" target="_blank" rel="noopener">Start
+etappe →<span>5,6 km</span></a>
 </p>
 <p class="klaar">
 <button type="button" data-done="oeterslovenstraat">
@@ -261,7 +339,10 @@ Etappe gereden
 </button>
 </p>
 <div class="opdracht">
-<p><strong>Opdracht.</strong> Maak een foto van je team bij de Zwevende Kapel - Parkeer de wagen aan de kapel van Helshoven (direct naast de route) en wandel de heuvel op naar “Helsh(ea)ven”. <strong>Vraag:</strong> Wat vind je naast deze zwevende kapel?</p>
+<p><strong>Opdracht.</strong> Maak een foto van je team bij de Zwevende
+Kapel - Parkeer de wagen aan de kapel van Helshoven (direct naast de
+route) en wandel de heuvel op naar “Helsh(ea)ven”.
+<strong>Vraag:</strong> Wat vind je naast deze zwevende kapel?</p>
 <div id="vraag-6" class="antwoord" data-q="6" data-len="4" data-key="3">
 
 </div>
@@ -271,7 +352,8 @@ Etappe gereden
 <p>Na dit hemelse intermezzo rijden we verder richting Mettekoven.</p>
 </div>
 <p class="nav">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.791180,5.315050&amp;travelmode=driving&amp;origin=50.791750,5.275290&amp;waypoints=50.778700,5.285040%7C50.781640,5.314680%7C50.790960,5.307820" target="_blank" rel="noopener">Start etappe →<span>6,0 km</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.791180,5.315050&amp;travelmode=driving&amp;origin=50.791750,5.275290&amp;waypoints=50.778700,5.285040%7C50.781640,5.314680%7C50.790960,5.307820" target="_blank" rel="noopener">Start
+etappe →<span>6,0 km</span></a>
 </p>
 <p class="klaar">
 <button type="button" data-done="helshoven">
@@ -279,17 +361,24 @@ Etappe gereden
 </button>
 </p>
 <div class="opdracht">
-<p><strong>Opdracht.</strong> Je rijdt over de Heirbaan en passeert zo meteen de B&amp;B “Romeinse Katzei”. Twee duidelijke verwijzingen naar de (vermoedelijke) oude Romeinse weg waar je hier over rijdt. Volg deze lijn maar eens van Tongeren in het oosten in westelijke richting. Bij welke stad kom je dan uit?</p>
+<p><strong>Opdracht.</strong> Je rijdt over de Heirbaan en passeert zo
+meteen de B&amp;B “Romeinse Katzei”. Twee duidelijke verwijzingen naar
+de (vermoedelijke) oude Romeinse weg waar je hier over rijdt. Volg deze
+lijn maar eens van Tongeren in het oosten in westelijke richting. Bij
+welke stad kom je dan uit?</p>
 <div id="vraag-7" class="antwoord" data-q="7" data-len="6" data-key="3">
 
 </div>
 </div>
 <h2 id="deel-voort">Etappe 8/13: Voort → Kasteel Gors</h2>
 <div class="inleiding">
-<p>Er werden u gniffelwaardige plaatsnamen beloofd. Helaas hebben we Jeuk, Rukkelingen-Loon en Batsheers van de route moeten schrappen, maar houd u klaar voor de parel onder de Limburgse plaatsnamen.</p>
+<p>Er werden u gniffelwaardige plaatsnamen beloofd. Helaas hebben we
+Jeuk, Rukkelingen-Loon en Batsheers van de route moeten schrappen, maar
+houd u klaar voor de parel onder de Limburgse plaatsnamen.</p>
 </div>
 <p class="nav">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.823370,5.395810&amp;travelmode=driving&amp;origin=50.791180,5.315050&amp;waypoints=50.809830,5.329670%7C50.825880,5.354680%7C50.817690,5.365400" target="_blank" rel="noopener">Start etappe →<span>9,3 km</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.823370,5.395810&amp;travelmode=driving&amp;origin=50.791180,5.315050&amp;waypoints=50.809830,5.329670%7C50.825880,5.354680%7C50.817690,5.365400" target="_blank" rel="noopener">Start
+etappe →<span>9,3 km</span></a>
 </p>
 <p class="klaar">
 <button type="button" data-done="voort">
@@ -297,30 +386,38 @@ Etappe gereden
 </button>
 </p>
 <div class="opdracht">
-<p><strong>Opdracht.</strong> Aan de overkant van het Kasteel van Gors staat een Kerk, en net vóór de kerk een goed geventileerde stal/loods. Welk dier prijkt boven de poort van dit gebouw?</p>
+<p><strong>Opdracht.</strong> Aan de overkant van het Kasteel van Gors
+staat een Kerk, en net vóór de kerk een goed geventileerde stal/loods.
+Welk dier prijkt boven de poort van dit gebouw?</p>
 <div id="vraag-8" class="antwoord" data-q="8" data-len="5" data-key="3">
 
 </div>
 </div>
 <h2 id="deel-kasteel-gors">Etappe 9/13: Kasteel Gors → Alden Biesen</h2>
 <p class="nav">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.841750,5.518810&amp;travelmode=driving&amp;origin=50.823370,5.395810&amp;waypoints=50.833880,5.441520%7C50.854280,5.473030%7C50.850330,5.494790" target="_blank" rel="noopener">Start etappe →<span>10,8 km</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.841750,5.518810&amp;travelmode=driving&amp;origin=50.823370,5.395810&amp;waypoints=50.833880,5.441520%7C50.854280,5.473030%7C50.850330,5.494790" target="_blank" rel="noopener">Start
+etappe →<span>10,8 km</span></a>
 </p>
 <p class="klaar">
 <button type="button" data-done="kasteel-gors">
 Etappe gereden
 </button>
 </p>
-<p>Even tijd om de benen te strekken, en de pracht van het Kasteeldomein Alden Biesen in je op te nemen. Deze landcommanderij behoorde toe aan de Duitse Orde, een kruisridderorde.</p>
+<p>Even tijd om de benen te strekken, en de pracht van het Kasteeldomein
+Alden Biesen in je op te nemen. Deze landcommanderij behoorde toe aan de
+Duitse Orde, een kruisridderorde.</p>
 <div class="opdracht">
-<p><strong>Opdracht:</strong> Hoe heette de laatste bewoner van het kasteel? Zoek het niet te ver.</p>
-<div id="vraag-9" class="antwoord" data-q="9" data-len="16" data-key="8">
+<p><strong>Opdracht:</strong> Hoe heette de laatste bewoner van het
+kasteel? Zoek het niet te ver.</p>
+<div id="vraag-9" class="antwoord" data-q="9" data-len="16"
+data-key="8">
 
 </div>
 </div>
 <h2 id="deel-alden-biesen">Etappe 10/13: Alden Biesen → Emmaplein</h2>
 <p class="nav">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.849050,5.677730&amp;travelmode=driving&amp;origin=50.841750,5.518810&amp;waypoints=50.836620,5.545210%7C50.861620,5.584130%7C50.859120,5.642120" target="_blank" rel="noopener">Start etappe →<span>14,1 km</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.849050,5.677730&amp;travelmode=driving&amp;origin=50.841750,5.518810&amp;waypoints=50.836620,5.545210%7C50.861620,5.584130%7C50.859120,5.642120" target="_blank" rel="noopener">Start
+etappe →<span>14,1 km</span></a>
 </p>
 <p class="klaar">
 <button type="button" data-done="alden-biesen">
@@ -328,14 +425,18 @@ Etappe gereden
 </button>
 </p>
 <div class="opdracht">
-<p><strong>Opdracht.</strong> Welke voertuigen reden hier vroeger nog over het plein? Boven de Dental Clinic zien jullie een hint, en een paar huizen naar links een nog grotere hint.</p>
-<div id="vraag-10" class="antwoord" data-q="10" data-len="4" data-key="1">
+<p><strong>Opdracht.</strong> Welke voertuigen reden hier vroeger nog
+over het plein? Boven de Dental Clinic zien jullie een hint, en een paar
+huizen naar links een nog grotere hint.</p>
+<div id="vraag-10" class="antwoord" data-q="10" data-len="4"
+data-key="1">
 
 </div>
 </div>
 <h2 id="deel-emmaplein">Etappe 11/13: Emmaplein → Kerk Reijmerstok</h2>
 <p class="nav">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.800670,5.838380&amp;travelmode=driving&amp;origin=50.849050,5.677730&amp;waypoints=50.842870,5.718360%7C50.814640,5.720740%7C50.794600,5.766520" target="_blank" rel="noopener">Start etappe →<span>17,7 km</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.800670,5.838380&amp;travelmode=driving&amp;origin=50.849050,5.677730&amp;waypoints=50.842870,5.718360%7C50.814640,5.720740%7C50.794600,5.766520" target="_blank" rel="noopener">Start
+etappe →<span>17,7 km</span></a>
 </p>
 <p class="klaar">
 <button type="button" data-done="emmaplein">
@@ -343,14 +444,18 @@ Etappe gereden
 </button>
 </p>
 <div class="opdracht">
-<p><strong>Opdracht.</strong> Wie ontwierp deze kerk? Van zijn hand is ook de watertoren van Schimmert, een echte Reusch!</p>
-<div id="vraag-11" class="antwoord" data-q="11" data-len="8" data-key="1">
+<p><strong>Opdracht.</strong> Wie ontwierp deze kerk? Van zijn hand is
+ook de watertoren van Schimmert, een echte Reusch!</p>
+<div id="vraag-11" class="antwoord" data-q="11" data-len="8"
+data-key="1">
 
 </div>
 </div>
-<h2 id="deel-kerk-reijmerstok">Etappe 12/13: Kerk Reijmerstok → Gulpener Brouwerij</h2>
+<h2 id="deel-kerk-reijmerstok">Etappe 12/13: Kerk Reijmerstok → Gulpener
+Brouwerij</h2>
 <p class="nav">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.814160,5.892370&amp;travelmode=driving&amp;origin=50.800670,5.838380&amp;waypoints=50.807780,5.860770%7C50.806820,5.872310%7C50.810630,5.876050" target="_blank" rel="noopener">Start etappe →<span>4,4 km</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.814160,5.892370&amp;travelmode=driving&amp;origin=50.800670,5.838380&amp;waypoints=50.807780,5.860770%7C50.806820,5.872310%7C50.810630,5.876050" target="_blank" rel="noopener">Start
+etappe →<span>4,4 km</span></a>
 </p>
 <p class="klaar">
 <button type="button" data-done="kerk-reijmerstok">
@@ -362,15 +467,18 @@ Verwachte aankomst <strong>ca. 16u00</strong>
 </p>
 <p>Genoeg gereden en vragen opgelost. Nu tijd voor ontspanning!</p>
 <h3 id="de-barrel-gold-crypto">De Barrel Gold Crypto</h3>
-<p>Alle antwoorden van vandaag staan hieronder in het raster. Lees de gemarkeerde kolom van boven naar onder: dat is de oplossing.</p>
+<p>Alle antwoorden van vandaag staan hieronder in het raster. Lees de
+gemarkeerde kolom van boven naar onder: dat is de oplossing.</p>
 <div class="crypto" style="--w:16">
 <p class="crypto-leeg">
 Vul je antwoorden in bij de vragen; ze verschijnen hier vanzelf.
 </p>
 </div>
-<h2 id="deel-gulpener-brouwerij">Etappe 13/13: Gulpener Brouwerij → Restaurant Du Nord</h2>
+<h2 id="deel-gulpener-brouwerij">Etappe 13/13: Gulpener Brouwerij →
+Restaurant Du Nord</h2>
 <p class="nav">
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.768310,5.811910&amp;travelmode=driving&amp;origin=50.814160,5.892370&amp;waypoints=50.803070,5.928300%7C50.788710,5.918600%7C50.772680,5.885360" target="_blank" rel="noopener">Start etappe →<span>16,3 km</span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.768310,5.811910&amp;travelmode=driving&amp;origin=50.814160,5.892370&amp;waypoints=50.803070,5.928300%7C50.788710,5.918600%7C50.772680,5.885360" target="_blank" rel="noopener">Start
+etappe →<span>16,3 km</span></a>
 </p>
 <p class="klaar">
 <button type="button" data-done="gulpener-brouwerij">
@@ -380,7 +488,8 @@ Etappe gereden
 <p class="aankomst">
 Verwachte aankomst <strong>ca. 17u15</strong>
 </p>
-<p>Proficiat! Je bent aan het einde van de Barrel Gold Race geraakt. Laat het smaken bij Restaurant Du Nord!</p>
+<p>Proficiat! Je bent aan het einde van de Barrel Gold Race geraakt.
+Laat het smaken bij Restaurant Du Nord!</p>
 <script>(function(){
 var D={"rows": [{"q": 2, "len": 13, "key": 5, "pad": 3}, {"q": 5, "len": 9, "key": 2, "pad": 6}, {"q": 3, "len": 6, "key": 2, "pad": 6}, {"q": 8, "len": 5, "key": 3, "pad": 5}, {"q": 6, "len": 4, "key": 3, "pad": 5}, {"q": 1, "len": 9, "key": 1, "pad": 7}, {"q": 7, "len": 6, "key": 3, "pad": 5}, {"q": 9, "len": 16, "key": 8, "pad": 0}, {"q": 11, "len": 8, "key": 1, "pad": 7}, {"q": 4, "len": 5, "key": 3, "pad": 5}, {"q": 10, "len": 4, "key": 1, "pad": 7}], "key": "bgr-antwoorden"},ROWS=D.rows,KEY=D.key;
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return{}}}
