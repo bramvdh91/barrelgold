@@ -136,6 +136,9 @@ Even tijd om de benen te strekken, en de pracht van het Kasteeldomein Alden Bies
 :::
 
 {{deel alden-biesen}}
+::: inleiding
+Voor je aan dit stuk van de route begint: deze etappe eindigt op een drukke rotonde, waar je de eerste afslag moet nemen voor het volgende stuk van de route (rechtsaf dus). We willen geen gevaarlijke verkeerssituaties in de hand werken, dus rijd eventueel een extra rondje over de rotonde als je beter wil kijken voor de opdracht, maar houd het doorgaande verkeer niet op :) 
+:::
 
 ::: opdracht
 **Opdracht.** Welke voertuigen reden hier vroeger nog over het plein? Boven de Dental Clinic zien jullie een hint, en een paar huizen naar links een nog grotere hint.
