@@ -307,6 +307,44 @@ def path_d(P):
     return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in P)
 
 
+def gif_seconds(path):
+    """Length of one loop of an animated gif, in seconds (0 for other files or on errors).
+    Follows browsers: a frame delay under 20 ms counts as 100 ms."""
+    try:
+        b = Path(path).read_bytes()
+        if b[:3] != b"GIF":
+            return 0.0
+        i, total = 13, 0
+        if b[10] & 0x80:                      # global colour table
+            i += 3 << ((b[10] & 7) + 1)
+        delay = 0
+        while i < len(b):
+            c = b[i]
+            if c == 0x21:                     # extension
+                if b[i + 1] == 0xF9:          # graphic control: frame delay in 1/100 s
+                    delay = b[i + 4] | b[i + 5] << 8
+                i += 2
+                while b[i]:
+                    i += b[i] + 1
+                i += 1
+            elif c == 0x2C:                   # image: one frame
+                total += delay if delay >= 2 else 10
+                delay = 0
+                flags = b[i + 9]
+                i += 10
+                if flags & 0x80:              # local colour table
+                    i += 3 << ((flags & 7) + 1)
+                i += 1                        # LZW minimum code size
+                while b[i]:
+                    i += b[i] + 1
+                i += 1
+            else:                             # 0x3B trailer, or garbage
+                break
+        return total / 100
+    except (OSError, IndexError):
+        return 0.0
+
+
 MAP_JS = """(function(){
 var KEY='tour-klaar',parts=__PARTS__,L=__LABELS__;
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
@@ -323,7 +361,7 @@ t.textContent='';
 if(src){var im=document.createElement('img');im.alt=msg||'';im.src=src+(src.indexOf('?')<0?'?':'&')+Date.now();t.appendChild(im);t.classList.add('img')}
 else{t.textContent=msg;t.classList.remove('img')}
 t.classList.remove('show');void t.offsetWidth;t.classList.add('show');
-var ms=src?(L.seconds||3)*1000:2200;t.style.animationDuration=src?ms/1000+'s':'';
+var ms=src?Math.max(L.seconds||3,(L.gifs||{})[src]/.8||0)*1000:2200;t.style.animationDuration=src?ms/1000+'s':'';
 clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},ms)}
 function render(){
 var done=load(),next=null;
@@ -555,6 +593,9 @@ def main():
         L["images"] = cfg["banner_images"]
     if cfg.get("banner_seconds"):             # how long a banner image stays on screen (default 3)
         L["seconds"] = float(cfg["banner_seconds"])
+    imgs = ([L["image"]] if L.get("image") else []) + (
+        list(L["images"].values()) if isinstance(L.get("images"), dict) else list(L.get("images") or []))
+    L["gifs"] = {img: gif_seconds(base / img) for img in imgs if gif_seconds(base / img)}
     for img in ([L.get("image")] if L.get("image") else []) + (
             list(L["images"].values()) if isinstance(L.get("images"), dict) else list(L.get("images") or [])):
         if not (base / img).exists():
