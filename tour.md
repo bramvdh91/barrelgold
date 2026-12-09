@@ -111,7 +111,7 @@ Na dit hemelse intermezzo rijden we verder richting Mettekoven.
 :::
 
 ::: opdracht
-**Opdracht.** Je rijdt over de Heirbaan en passeert zo meteen de B&B "Romeinse Katzei". Twee duidelijke verwijzingen naar de (vermoedelijke) oude Romeinse weg waar je hier over rijdt. Volg deze lijn maar eens van Tongeren in het oosten in westelijke richting. Bij welke stad kom je dan uit?
+**Opdracht.** Je rijdt over de Heirbaan en passeert zo meteen de B&B "Romeinse Katzei". Twee duidelijke verwijzingen naar de (vermoedelijke) oude Romeinse weg waar je hier over rijdt. Volg deze kaarsrechte lijn maar eens van Tongeren in het oosten in westelijke richting. Bij welke stad kom je dan als eerste uit?
 {{antwoord Tienen}}
 :::
 
