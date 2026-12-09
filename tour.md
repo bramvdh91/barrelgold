@@ -100,8 +100,6 @@ Vanuit Oetersloven trekken we verder zuidwaarts.
 
 ::: opdracht
 **Opdracht.** Maak een foto van je team bij de Zwevende Kapel - Parkeer de wagen aan de kapel van Helshoven (direct naast de route) en wandel de heuvel op naar "Helsh(ea)ven".
-**Vraag:** Wat vind je naast deze zwevende kapel?
-{{antwoord Galg}}
 :::
 
 {{deel helshoven}}
