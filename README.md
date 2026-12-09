@@ -130,7 +130,7 @@ When you mark a part as done, the page can show a picture or gif instead of the 
 - `"banner_images": ["images/a.gif", "images/b.gif", ...]`: a different image per part, in route order. With fewer images than parts the list starts over.
 - `"banner_images": {"stookkot": "images/a.gif"}`: per part id. Parts not listed use `banner_image`.
 
-The image is shown for 3 seconds, and the banner text becomes its alt text. The build warns about files that do not exist.
+The image is shown for 3 seconds (change it with `"banner_seconds": 5`), and the banner text becomes its alt text. The build warns about files that do not exist.
 
 ## Forcing the route through a place
 

@@ -28,6 +28,7 @@
   "logo": "images/barrel-logo.png",
   "logo_alt": "2de Barrel Gold Race, Internationale",
   "banner_image": "images/lets-go-okay-lets-go.gif",
+  "banner_seconds": 5,
   "banner_images": {
     "start-herkenrode": "images/borat-very-nice.gif",
     "stevoort": "images/mug-drinkers.gif",

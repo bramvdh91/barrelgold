@@ -323,7 +323,8 @@ t.textContent='';
 if(src){var im=document.createElement('img');im.alt=msg||'';im.src=src+(src.indexOf('?')<0?'?':'&')+Date.now();t.appendChild(im);t.classList.add('img')}
 else{t.textContent=msg;t.classList.remove('img')}
 t.classList.remove('show');void t.offsetWidth;t.classList.add('show');
-clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},src?3000:2200)}
+var ms=src?(L.seconds||3)*1000:2200;t.style.animationDuration=src?ms/1000+'s':'';
+clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},ms)}
 function render(){
 var done=load(),next=null;
 parts.forEach(function(p){
@@ -552,6 +553,8 @@ def main():
         L["image"] = cfg["banner_image"]
     if cfg.get("banner_images"):              # list (cycled in route order) or {part id: image}
         L["images"] = cfg["banner_images"]
+    if cfg.get("banner_seconds"):             # how long a banner image stays on screen (default 3)
+        L["seconds"] = float(cfg["banner_seconds"])
     for img in ([L.get("image")] if L.get("image") else []) + (
             list(L["images"].values()) if isinstance(L.get("images"), dict) else list(L.get("images") or [])):
         if not (base / img).exists():
