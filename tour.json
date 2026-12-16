@@ -17,10 +17,8 @@
   "navigate": false,
   "warn_km": 15,
   "via": [
-    [
-      50.8092592,
-      5.3304177
-    ]
+    [ 50.8092592, 5.3304177 ],
+    [ 50.84782322415139, 5.267923716439793 ]
   ],
   "via_layer": "",
   "my_maps_url": "https://www.google.com/maps/d/edit?mid=10Hv82_pSch4sVy-zYCWAy_76mKiA27A&usp=sharing",
