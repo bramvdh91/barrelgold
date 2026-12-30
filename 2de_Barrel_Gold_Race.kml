@@ -2939,15 +2939,6 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>Voort</name>
-        <styleUrl>#icon-1899-E65100-nodesc</styleUrl>
-        <Point>
-          <coordinates>
-            5.315067,50.7911267,0
-          </coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
         <name>Alden Biesen</name>
         <styleUrl>#icon-1899-E65100-nodesc</styleUrl>
         <Point>

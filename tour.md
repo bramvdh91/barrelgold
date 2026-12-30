@@ -11,7 +11,7 @@ Bij dezen alvast een oprechte dankjewel aan Bas (de échte) voor het ontwerpen v
 **Hoe werkt het nu?**
 De route is opgesplitst in verschillende etappes. Iedere etappe heeft een knop (**start etappe**) die je naar Google Maps leidt voor de route. Aan het eind van iedere etappe kom je terug naar deze pagina voor een vraag, opdracht en/of tip. 
 
-Je hoeft niet telkens te stoppen: het kan ook zijn dat je het antwoord gewoon even moet googelen (of aan chat vragen).
+Je hoeft niet telkens te stoppen: het kan ook zijn dat je het antwoord gewoon even moet googelen (of aan chat vragen). Vul telkens het antwoord in in de daartoe voorziene vakjes.
 
 Voor nu een behouden rit, doe rustig, niet drinken en rijden en geen Belgen aaien zonder expliciete toestemming.
 Dank voor uw aandacht.
@@ -41,8 +41,10 @@ De verwachte aankomsttijd zet je waar je wilt (meestal bovenaan de tekst bij aan
 {{deel start-herkenrode}}
 
 ::: inleiding
-Welkom in Hasselt, stad van de smaak, en de hoofdstad van (Belgisch) Limburg. Die hoofdstad had eigenlijk Maastricht moeten zijn, maar daar heeft generaal Dibbets tijdens de Belgische Opstand een stokje voor gestoken. 
+Welkom in Hasselt, stad van de smaak, en de hoofdstad van (Belgisch) Limburg. Die hoofdstad had eigenlijk Maastricht moeten zijn, maar daar heeft de Hollandse generaal Dibbets tijdens de Belgische Opstand een stokje voor gestoken. 
 :::
+
+Hasselt staat bekend om haar jenever, met name door de vroegere stokerij Smeets. 
 
 ::: opdracht
 **Opdracht.** Zoek op hoe de Jonge Hasseltse Jenever heet die door 't Stookkot verkocht wordt.
@@ -51,12 +53,18 @@ Welkom in Hasselt, stad van de smaak, en de hoofdstad van (Belgisch) Limburg. Di
 
 {{deel stevoort}}
 
+::: inleiding
+We rijden zuidwaarts, Haspengouw in. Deze streek met glooiende heuvels en rijke leembodems leent zich uitstekend voor de fruitteelt. Bereid je dus voor om veel appel- en peerboomgaarden te passeren tijdens deze rit.
+:::
+
 ::: opdracht
-**Opdracht.** Je rijdt door het gehucht Tegelrij/Tichelrij. Maar wat betekende deze plaatsnaam eigenlijk? Zoek maar op, je hoeft hier niet te stoppen.
+**Opdracht.** Je rijdt door het gehucht Tegelrij/Tichelrij. Maar wat betekende deze plaatsnaam eigenlijk? Je hoeft hier niet voor te stoppen. Tip: de achternaam van Arjen zit in het woord dat we zoeken.
 {{antwoord Steenbakkerij}}
 :::
 
 {{deel tegelrij}}
+
+We zijn nu aangekomen bij de Basiliek Onze-Lieve-Vrouw-Hemelvaart in Kortenbos.
 
 ::: opdracht
 **Opdracht.** Welke paus verleende deze kerk de status van Basiliek?
@@ -65,7 +73,7 @@ Welkom in Hasselt, stad van de smaak, en de hoofdstad van (Belgisch) Limburg. Di
 
 {{deel kortenbos}}
 ::: inleiding
-Van bij de Basiliek van Kortenbos rijden we nu naar de lunchlocatie.
+Vanuit Kortenbos rijden we nu naar de lunchlocatie.
 :::
 
 {{aankomst ca. 12u15}}
@@ -78,13 +86,15 @@ We parkeren tegenover de (nieuwe) kerk aan de Ulbeekstraat en wandelen vandaar n
 :::
 
 ::: weetje
-**Tip.** Bekijk tegenover de Bottelarij zeker even de voormalige St-Rochuskerk met daarbinnen de fundamenten van een Romaanse Kapel van wel 1000 jaar oud
+**Tip.** Bekijk tegenover de Bottelarij zeker even de voormalige St-Rochuskerk met daarbinnen de fundamenten van een Romaanse Kapel van wel 1000 jaar oud!
 :::
 
 {{deel ulbeek}}
 
+We reden door een pittoreske holle weg, de Oeterslovenstraat. Deze weg was in 1466 de plaats waar een hevige slag is uitgevochten. Een leger van opstandelingen onder leiding van Raes van Heers kreeg het aan de stok met Picardische troepen, die door Filips de Goede (volgens Bart Van Loo de aartsvader van de Nederlanden) waren gestuurd.
+
 ::: opdracht
-**Opdracht.** Hoe is de holle weg waar we net door gereden zijn nog bekend? Deze naam heeft te maken met de Slag bij Berlingen, waar Raes van Heers en zijn Luiksgezinde opstandelingen het aan de stok kregen met de Bourgondiërs.
+**Opdracht.** Hoe is de holle weg waar we net door gereden zijn nog bekend? Deze naam heeft te maken met de historische veldslag.
 {{antwoord Moordkuil}}
 :::
 
@@ -102,22 +112,16 @@ Vanuit Oetersloven trekken we verder zuidwaarts.
 **Opdracht.** Maak een foto van je team bij de Zwevende Kapel - Parkeer de wagen aan de kapel van Helshoven (direct naast de route) en wandel de heuvel op naar "Helsh(ea)ven".
 :::
 
-{{deel helshoven}}
-
-::: inleiding
-Na dit hemelse intermezzo rijden we verder richting Mettekoven.
-:::
-
 ::: opdracht
-**Opdracht.** Je rijdt over de Heirbaan en passeert zo meteen de B&B "Romeinse Katzei". Twee duidelijke verwijzingen naar de (vermoedelijke) oude Romeinse weg waar je hier over rijdt. Volg deze kaarsrechte lijn maar eens van Tongeren in het oosten in westelijke richting. Bij welke stad kom je dan als eerste uit?
+**Opdracht.** De weg van de oude kapel naar de zwevende kapel volgt het tracé van een (vermoedelijke) oude Romeinse weg. Kijk maar eens op de kaart en volg deze kaarsrechte lijn van Tongeren in het oosten, via Helshoven naar het westen. Bij welke Vlaamse stad kom je dan als eerste uit?
 {{antwoord Tienen}}
 :::
 
-{{deel voort}}
-::: inleiding
-Er werden u gniffelwaardige plaatsnamen beloofd. Helaas hebben we Jeuk, Rukkelingen-Loon en Batsheers van de route moeten schrappen, maar houd u klaar voor de parel onder de Limburgse plaatsnamen.
-:::
+{{deel helshoven}}
 
+::: inleiding
+Na dit hemelse intermezzo rijden we verder richting Mettekoven. Er werden u gniffelwaardige plaatsnamen beloofd. Helaas hebben we Jeuk, Rukkelingen-Loon en Batsheers van de route moeten schrappen, maar houd u klaar voor de parel onder de Limburgse plaatsnamen.
+:::
 
 ::: opdracht
 **Opdracht.** Aan de overkant van het Kasteel van Gors staat een Kerk, en net vóór de kerk een goed geventileerde stal/loods. Welk dier prijkt boven de poort van dit gebouw?
@@ -126,7 +130,7 @@ Er werden u gniffelwaardige plaatsnamen beloofd. Helaas hebben we Jeuk, Rukkelin
 
 {{deel kasteel-gors}}
 
-Even tijd om de benen te strekken, en de pracht van het Kasteeldomein Alden Biesen in je op te nemen. Deze landcommanderij behoorde toe aan de Duitse Orde, een kruisridderorde.
+Even tijd om de benen te strekken, en de pracht van het Kasteeldomein Alden Biesen in je op te nemen. Deze landcommanderij behoorde toe aan de Duitse Orde, een kruisridderorde die een netwerk van commanderijen in de streek aanstuurde.
 
 ::: opdracht
 **Opdracht:** Hoe heette de laatste bewoner van het kasteel? Zoek het niet te ver.
@@ -135,22 +139,30 @@ Even tijd om de benen te strekken, en de pracht van het Kasteeldomein Alden Bies
 
 {{deel alden-biesen}}
 ::: inleiding
-Voor je aan dit stuk van de route begint: deze etappe eindigt op een drukke rotonde, waar je de eerste afslag moet nemen voor het volgende stuk van de route (rechtsaf dus). We willen geen gevaarlijke verkeerssituaties in de hand werken, dus rijd eventueel een extra rondje over de rotonde als je beter wil kijken voor de opdracht, maar houd het doorgaande verkeer niet op :) 
+Voor je aan dit stuk van de route begint: deze etappe eindigt op een drukke rotonde in Maastricht, waar je de eerste afslag moet nemen voor het volgende stuk van de route (rechtsaf dus). We willen geen gevaarlijke verkeerssituaties in de hand werken, dus rijd eventueel een extra rondje over de rotonde als je beter wil kijken voor de opdracht, maar houd het doorgaande verkeer niet op :) 
 :::
 
 ::: opdracht
-**Opdracht.** Welke voertuigen reden hier vroeger nog over het plein? Boven de Dental Clinic zien jullie een hint, en een paar huizen naar links een nog grotere hint.
+**Opdracht.** Welk voertuig reed hier vroeger nog over het plein? Boven de Dental Clinic zien jullie een hint, en een paar huizen naar links een nog grotere hint.
 {{antwoord Tram}}
 :::
 
 {{deel emmaplein}}
 
+We stoppen even in Reijmerstok voor wat architectuur. De architect van deze kerk was tamelijk actief in Limburg, met onder andere de iconische watertoren van Schimmert en stukken van het Heerlense Bernardinuscollege. Maar ook in Hasselt staat er een woning van zijn hand! (helaas bij een recente verbouwing compleet vermassacreerd)
+
+Je raadt het al:
+
 ::: opdracht
-**Opdracht.** Wie ontwierp deze kerk? Van zijn hand is ook de watertoren van Schimmert, een echte Reusch!
+**Opdracht.** Wie ontwierp deze kerk? 
 {{antwoord Wielders}}
 :::
 
 {{deel kerk-reijmerstok}}
+
+::: inleiding
+Het laatste stuk voor de Gulpener brouwerij!
+:::
 
 {{aankomst ca. 16u00}}
 
