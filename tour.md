@@ -18,7 +18,7 @@ Dank voor uw aandacht.
 
 ### De Barrel Gold-playlist
 
-Voor onderweg, en meteen ook een goede reden om een hulpstuur mee te nemen die de muziek regelt. Download de playlist vooraf voor de stukken zonder bereik.
+Geen geslaagde rondrit zonder een aangepaste playlist. Enkel Belgische artiesten, speciaal voor u geselecteerd.
 
 {{playlist}}
 
