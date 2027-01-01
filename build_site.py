@@ -8,7 +8,7 @@
 Stops are the pins of one My Maps layer ("stops_layer" in tour.json) that lie on your route, or an
 explicit "stops" list. Parts are the stretches between consecutive stops. Each part becomes a Maps link
 with at most `via_per_part` waypoints. In tour.md, {{deel <id>}} inserts a part's heading and
-button, {{overzicht}} a list of all parts, {{kaart}} the overview map, and {{mymaps}} a button to your My Maps overview.
+button, {{overzicht}} a list of all parts, {{kaart}} the overview map, {{mymaps}} a button to your My Maps overview, and {{playlist}} the Spotify player for 'playlist_url'.
 {{antwoord <answer>}} inside an opdracht gives participants an answer box, and {{crypto}} the final grid (see crypto.py).
 
     python3 build_site.py --kolomwoord GOLDBARRELS KAPELLETJES   # which column words fit your answers?
@@ -528,6 +528,19 @@ def expand(md, parts, cfg, map_html="", L=None):
             return ""
         return button(cfg["my_maps_url"], "Bekijk de hele route op de kaart", "My Maps") + "\n"
 
+    def playlist(_):
+        url = cfg.get("playlist_url", "")
+        m = re.search(r"open\.spotify\.com/(?:intl-[a-z]+/)?playlist/([A-Za-z0-9]+)", url)
+        if not m:
+            print("   ! {{playlist}} staat in tour.md, maar 'playlist_url' in tour.json is geen Spotify-playlistlink")
+            return ""
+        pid = m.group(1)
+        src = f"https://open.spotify.com/embed/playlist/{pid}?utm_source=generator"
+        return (f'<iframe class="playlist" src="{src}" height="352" loading="lazy" '
+                'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" '
+                'title="Playlist op Spotify"></iframe>\n\n'
+                + button(f"https://open.spotify.com/playlist/{pid}", "Open de playlist", "Spotify") + "\n")
+
     def arrival(m):
         t = m.group(1).strip()
         return f'<p class="aankomst">{html.escape(L.get("arrival", "Verwachte aankomst"))} <strong>{html.escape(t)}</strong></p>\n'
@@ -538,6 +551,7 @@ def expand(md, parts, cfg, map_html="", L=None):
     md = re.sub(r"^\{\{overzicht\}\}\s*$", overview, md, flags=re.M)
     md = re.sub(r"^\{\{kaart\}\}\s*$", lambda m: map_html, md, flags=re.M)
     md = re.sub(r"^\{\{mymaps\}\}\s*$", mymaps, md, flags=re.M)
+    md = re.sub(r"^\{\{playlist\}\}\s*$", playlist, md, flags=re.M)
     for pid in parts:
         if pid not in used:
             print(f"   ! deel {pid!r} staat niet in tour.md (voeg {{{{deel {pid}}}}} toe)")
