@@ -535,10 +535,10 @@ def expand(md, parts, cfg, map_html="", L=None):
             print("   ! {{playlist}} staat in tour.md, maar 'playlist_url' in tour.json is geen Spotify-playlistlink")
             return ""
         pid = m.group(1)
-        src = f"https://open.spotify.com/embed/playlist/{pid}?utm_source=generator"
-        return (f'<iframe class="playlist" src="{src}" height="352" loading="lazy" '
+        src = f"https://open.spotify.com/embed/playlist/{pid}?utm_source=generator&amp;theme=0"   # theme=0: Spotify's dark player
+        return (f'<div class="speler"><iframe class="playlist" src="{src}" height="352" loading="lazy" '
                 'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" '
-                'title="Playlist op Spotify"></iframe>\n\n'
+                'title="Playlist op Spotify"></iframe></div>\n\n'
                 + button(f"https://open.spotify.com/playlist/{pid}", "Open de playlist", "Spotify") + "\n")
 
     def arrival(m):

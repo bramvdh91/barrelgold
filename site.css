@@ -147,4 +147,5 @@ p.aankomst strong { color: var(--ink); font-variant-numeric: tabular-nums; }
 .crypto p.crypto-leeg { color: var(--muted); font-size: .9rem; margin: .8rem 0 0; }
 
 /* ---- Spotify playlist ({{playlist}}) ---- */
-iframe.playlist { display: block; width: 100%; border: 0; border-radius: 12px; margin: 1rem 0 .3rem; }
+.speler { margin: 1rem 0 .3rem; border-radius: 12px; overflow: hidden; background: #000; }
+iframe.playlist { display: block; width: 100%; border: 0; }

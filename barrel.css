@@ -131,3 +131,9 @@ p.klaar button.on { background: var(--black); color: var(--yellow); }
 .inleiding { font-size: 1.02rem; }
 p.aankomst { color: var(--ink); font-weight: 600; }
 p.aankomst strong { display: inline-block; margin-left: .2rem; padding: .05rem .6rem; border-radius: 999px; background: var(--black); color: var(--yellow); font-weight: 900; }
+
+/* ---- Spotify player: pure black background, other colours as Spotify shows them ----
+   The page cannot style the inside of Spotify's iframe. This filter pair maps the dark player's grey (#1f1f1f)
+   to black and keeps white white; colours in between barely move. Keep this order, or white turns grey. */
+.speler { background: var(--black); border-radius: 14px; }
+iframe.playlist { filter: brightness(.889) contrast(1.286); }
