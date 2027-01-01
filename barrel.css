@@ -132,9 +132,8 @@ p.klaar button.on { background: var(--black); color: var(--yellow); }
 p.aankomst { color: var(--ink); font-weight: 600; }
 p.aankomst strong { display: inline-block; margin-left: .2rem; padding: .05rem .6rem; border-radius: 999px; background: var(--black); color: var(--yellow); font-weight: 900; }
 
-/* ---- Spotify player: a solid black card with everything in brand yellow ----
-   The page cannot style the inside of Spotify's iframe, so the player is made grey (the contrast turns its
-   dark grey into black) and the yellow layer on top tints what is light. Taps pass through that layer. */
-.speler { position: relative; isolation: isolate; background: var(--black); border-radius: 14px; }
-iframe.playlist { filter: grayscale(1) contrast(1.5); }
-.speler::after { content: ""; position: absolute; inset: 0; background: var(--yellow); mix-blend-mode: multiply; pointer-events: none; }
+/* ---- Spotify player: pure black background, other colours as Spotify shows them ----
+   The page cannot style the inside of Spotify's iframe. This filter pair maps the dark player's grey (#1f1f1f)
+   to black and keeps white white; colours in between barely move. Keep this order, or white turns grey. */
+.speler { background: var(--black); border-radius: 14px; }
+iframe.playlist { filter: brightness(.889) contrast(1.286); }
