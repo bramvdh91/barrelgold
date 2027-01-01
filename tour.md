@@ -16,6 +16,12 @@ Je hoeft niet telkens te stoppen: het kan ook zijn dat je het antwoord gewoon ev
 Voor nu een behouden rit, doe rustig, niet drinken en rijden en geen Belgen aaien zonder expliciete toestemming.
 Dank voor uw aandacht.
 
+### De Barrel Gold-playlist
+
+Geen geslaagde rondrit zonder een aangepaste playlist. Enkel Belgische artiesten, speciaal voor u geselecteerd.
+
+{{playlist}}
+
 <!--
 Per etappe kun je direct onder {{deel ...}} een korte inleiding zetten. Die komt onder de titel en boven de knop:
 

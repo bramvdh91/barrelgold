@@ -145,3 +145,6 @@ p.aankomst strong { color: var(--ink); font-variant-numeric: tabular-nums; }
 .crypto p.oplossing { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin: 1rem 0 0; }
 .crypto p.oplossing .lbl { font-weight: 600; font-size: .9rem; margin-right: .3rem; }
 .crypto p.crypto-leeg { color: var(--muted); font-size: .9rem; margin: .8rem 0 0; }
+
+/* ---- Spotify playlist ({{playlist}}) ---- */
+iframe.playlist { display: block; width: 100%; border: 0; border-radius: 12px; margin: 1rem 0 .3rem; }

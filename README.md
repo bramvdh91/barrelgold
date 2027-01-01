@@ -46,7 +46,7 @@ The pins in the My Maps layer named in `stops_layer` (in `tour.json`) are your s
 
 - `--draft` is the quickest start: it writes a `{{deel ...}}` marker for every part, plus the description of the pin where the part *ends* (a question becomes an `::: opdracht` block, anything else a `::: weetje` block).
 - `{{deel id}}` inserts the heading and Maps button of the part that *starts* at that stop.
-- `{{kaart}}` inserts the overview map (see below). `{{overzicht}}` inserts a plain list of all parts. `{{mymaps}}` inserts a button to your My Maps overview (set `my_maps_url` in `tour.json`).
+- `{{kaart}}` inserts the overview map (see below). `{{overzicht}}` inserts a plain list of all parts. `{{mymaps}}` inserts a button to your My Maps overview (set `my_maps_url` in `tour.json`). `{{playlist}}` inserts a Spotify player plus an "Open de playlist" button (set `playlist_url` in `tour.json`; the tracking part of a copied link is dropped). In phone browsers the player usually plays 30-second previews only; the button opens the full playlist in the app.
 - Text under a part is for the stop where that part ends: read it on arrival.
 - **Intro under the title.** Put a `::: inleiding` block directly under `{{deel id}}`. It appears between the part title and the Start button, so people read it before they set off. Several paragraphs are fine:
 
